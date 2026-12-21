@@ -1,0 +1,30 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:       xt_over_expected   R-squared:                       0.040
+Model:                            OLS   Adj. R-squared:                  0.033
+Method:                 Least Squares   F-statistic:                     10.11
+Date:                Sat, 19 Dec 2026   Prob (F-statistic):           2.66e-07
+Time:                        17:22:41   Log-Likelihood:                 1967.6
+No. Observations:                 817   AIC:                            -3921.
+Df Residuals:                     810   BIC:                            -3888.
+Df Model:                           6                                         
+Covariance Type:              cluster                                         
+==================================================================================
+                     coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------
+Intercept          0.0062      0.005      1.359      0.174      -0.003       0.015
+RT_10             -0.0017      0.001     -2.063      0.039      -0.003   -8.69e-05
+pressure_10        0.0008      0.001      1.370      0.171      -0.000       0.002
+share_leading      0.0045      0.002      1.897      0.058      -0.000       0.009
+share_trailing  5.157e-05      0.002      0.026      0.979      -0.004       0.004
+window            -0.0007      0.000     -2.615      0.009      -0.001      -0.000
+volume_10         -0.0013      0.000     -3.906      0.000      -0.002      -0.001
+==============================================================================
+Omnibus:                      664.590   Durbin-Watson:                   2.018
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):            22500.766
+Skew:                          -3.418   Prob(JB):                         0.00
+Kurtosis:                      27.784   Cond. No.                         71.3
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (CRV1)

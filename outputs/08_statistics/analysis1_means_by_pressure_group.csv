@@ -1,0 +1,5 @@
+group,pass_eff,xt_over_expected,decision_value,RT_pct
+median split: low (n=453),0.99992,-0.01277,0.00190,60.52037
+median split: high (n=364),0.98130,-0.00989,0.00220,58.92470
+majority rule: low (n=806),0.99244,-0.01163,0.00205,59.87152
+majority rule: high (n=11),0.93166,-0.00117,0.00064,55.26089

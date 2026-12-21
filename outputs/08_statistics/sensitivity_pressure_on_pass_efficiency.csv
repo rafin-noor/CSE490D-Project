@@ -1,0 +1,9 @@
+model,term,estimate,ci_low,ci_high,p_value,n_windows,method,mean_metric
+main analysis,pressure_10,-0.011189,-0.015096,-0.007283,0.000000,817,mixed effects,0.991624
+strict coverage (3 m inside camera view),pressure_10,-0.012743,-0.017423,-0.008062,0.000000,817,mixed effects,0.981582
+path-based p (control along the path),pressure_10,-0.005164,-0.019540,0.009211,0.481366,817,mixed effects,1.631403
+raw p (no recalibration),pressure_10,0.021624,0.015356,0.027893,0.000000,817,mixed effects,1.176799
+"Spearman σ, λ instead of fitted",pressure_10,-0.011432,-0.015342,-0.007521,0.000000,817,mixed effects,0.992505
+windows shifted by 5 minutes,pressure_10,-0.011836,-0.016078,-0.007595,0.000000,687,mixed effects,0.992821
+loose eligibility (15 / 8 / 40%),pressure_10,-0.010349,-0.014328,-0.006371,0.000000,890,mixed effects,0.987230
+strict eligibility (25 / 12 / 60%),pressure_10,-0.012623,-0.018421,-0.006825,0.000020,738,OLS (match-clustered SE),0.994886

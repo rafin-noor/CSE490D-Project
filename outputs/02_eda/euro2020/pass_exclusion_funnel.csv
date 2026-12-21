@@ -1,0 +1,9 @@
+step,removed,remaining,remaining_pct
+all passes (periods 1-4),0,54819,100.0
+remove: set-piece pass,4744,50075,91.34606614494975
+remove: outcome not judgeable (out/offside/unknown/injury),1196,48879,89.16434083073386
+remove: missing start or end location,13,48866,89.14062642514456
+remove: no 360 freeze frame,5790,43076,78.57859501267808
+"remove: visible area does not cover passer, path and target",8720,34356,62.67170141739178
+remove: no visible teammate besides the passer,1,34355,62.66987723234645
+USED: assessable open-play passes,0,34355,62.66987723234645

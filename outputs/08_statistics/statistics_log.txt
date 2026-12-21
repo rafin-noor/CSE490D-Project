@@ -1,0 +1,97 @@
+
+==============================================================================
+PHASE 8 - STATISTICAL ANALYSIS (EURO2024)
+==============================================================================
+Eligible team-windows with a network: 817 (51 matches, 24 teams)
+
+==============================================================================
+ANALYSIS 1 - PRESSURE AND EFFICIENCY (RQ1)
+==============================================================================
+Windows above the proposal's majority rule (> 50% pressured): 11 of 817
+                                                  model  estimate   ci_low  ci_high  p_value                   method
+                pass efficiency | majority rule (> 50%)  -0.05591 -0.08732 -0.02451  0.00048            mixed effects
+            pass efficiency | continuous share (+10 pp)  -0.01119 -0.01510 -0.00728  0.00000            mixed effects
+                         pass efficiency | median split  -0.01426 -0.02200 -0.00652  0.00031            mixed effects
+               xT over expected | majority rule (> 50%)   0.00643  0.00379  0.00907  0.00000 OLS (match-clustered SE)
+           xT over expected | continuous share (+10 pp)   0.00078 -0.00040  0.00195  0.19370 OLS (match-clustered SE)
+                        xT over expected | median split   0.00118 -0.00132  0.00368  0.35413 OLS (match-clustered SE)
+                 decision value | majority rule (> 50%)  -0.00134 -0.00314  0.00046  0.14540            mixed effects
+             decision value | continuous share (+10 pp)   0.00012 -0.00010  0.00034  0.29964            mixed effects
+                          decision value | median split   0.00025 -0.00019  0.00068  0.26561            mixed effects
+    retained efficiency R_T (%) | majority rule (> 50%)  -0.68950 -5.96083  4.58184  0.79767            mixed effects
+retained efficiency R_T (%) | continuous share (+10 pp)   0.26197 -0.38428  0.90822  0.42690            mixed effects
+             retained efficiency R_T (%) | median split   0.45337 -0.81443  1.72117  0.48337            mixed effects
+
+Share of windows rated good / bad by pressure group (%):
+                            pass efficiency good %  xT over expected good %  decision value good %  pass efficiency bad %  xT over expected bad %  decision value bad %
+group                                                                                                                                                                  
+median split: low (n=453)                      8.8                      4.4                   12.4                    2.4                     7.9                   2.0
+median split: high (n=364)                     5.5                      4.7                   12.9                    4.7                     9.6                   3.0
+majority rule: low (n=806)                     7.4                      4.6                   12.8                    3.3                     8.8                   2.5
+majority rule: high (n=11)                     0.0                      0.0                    0.0                    9.1                     0.0                   0.0
+
+Does the pressure effect change with match state? (interaction terms)
+                                                   model  estimate   ci_low  ci_high  p_value
+             pass efficiency | pressure_10:share_leading   0.01275  0.00373  0.02177  0.00561
+            pass efficiency | pressure_10:share_trailing   0.01145  0.00154  0.02136  0.02354
+            xT over expected | pressure_10:share_leading  -0.00011 -0.00292  0.00269  0.93654
+           xT over expected | pressure_10:share_trailing  -0.00187 -0.00526  0.00152  0.28008
+              decision value | pressure_10:share_leading  -0.00025 -0.00077  0.00028  0.35978
+             decision value | pressure_10:share_trailing   0.00018 -0.00039  0.00075  0.53181
+ retained efficiency R_T (%) | pressure_10:share_leading   0.55169 -0.95463  2.05800  0.47286
+retained efficiency R_T (%) | pressure_10:share_trailing  -2.21662 -3.86016 -0.57308  0.00821
+
+==============================================================================
+BENCHMARK (under_pressure tag) AND SENSITIVITY CHECKS
+==============================================================================
+                                               model  estimate   ci_low  ci_high  p_value
+       pass efficiency | 360 pressure share (+10 pp)  -0.01119 -0.01510 -0.00728  0.00000
+ pass efficiency | under_pressure tag share (+10 pp)  -0.00861 -0.01313 -0.00410  0.00019
+        pass efficiency | 360 pressure, median split  -0.01426 -0.02200 -0.00652  0.00031
+  pass efficiency | under_pressure tag, median split  -0.00799 -0.01573 -0.00024  0.04331
+      xT over expected | 360 pressure share (+10 pp)   0.00078 -0.00040  0.00195  0.19370
+xT over expected | under_pressure tag share (+10 pp)   0.00112 -0.00045  0.00268  0.16224
+       xT over expected | 360 pressure, median split   0.00118 -0.00132  0.00368  0.35413
+ xT over expected | under_pressure tag, median split   0.00303 -0.00008  0.00615  0.05658
+        decision value | 360 pressure share (+10 pp)   0.00012 -0.00010  0.00034  0.29964
+  decision value | under_pressure tag share (+10 pp)   0.00014 -0.00011  0.00039  0.28411
+         decision value | 360 pressure, median split   0.00025 -0.00019  0.00068  0.26561
+   decision value | under_pressure tag, median split   0.00022 -0.00021  0.00066  0.31297
+
+Sensitivity: effect of +10 pp pressure on pass efficiency
+                                   model  estimate   ci_low  ci_high  p_value  n_windows  mean_metric
+                           main analysis  -0.01119 -0.01510 -0.00728  0.00000        817      0.99162
+strict coverage (3 m inside camera view)  -0.01274 -0.01742 -0.00806  0.00000        817      0.98158
+   path-based p (control along the path)  -0.00516 -0.01954  0.00921  0.48137        817      1.63140
+                raw p (no recalibration)   0.02162  0.01536  0.02789  0.00000        817      1.17680
+         Spearman σ, λ instead of fitted  -0.01143 -0.01534 -0.00752  0.00000        817      0.99250
+            windows shifted by 5 minutes  -0.01184 -0.01608 -0.00760  0.00000        687      0.99282
+        loose eligibility (15 / 8 / 40%)  -0.01035 -0.01433 -0.00637  0.00000        890      0.98723
+      strict eligibility (25 / 12 / 60%)  -0.01262 -0.01842 -0.00683  0.00002        738      0.99489
+
+==============================================================================
+ANALYSIS 2 - RETAINED EFFICIENCY AND ATTACK (RQ3)
+==============================================================================
+                               model  estimate    ci_low   ci_high  p_value                   method  n_windows
+net xT per possession per +10 pp R_T  0.000465 -0.000837  0.001768 0.483757            mixed effects        817
+      pass efficiency per +10 pp R_T  0.005726  0.001668  0.009785 0.005685            mixed effects        817
+     xT over expected per +10 pp R_T -0.001747 -0.003407 -0.000087 0.039157 OLS (match-clustered SE)        817
+
+==============================================================================
+MODEL COMPARISON (RQ4) - grouped cross-validation, whole matches held out
+==============================================================================
+Windows used: 817 from 51 matches; 10 repeats × 5 folds
+                                MAE              RMSE         
+                               mean      std     mean      std
+model                                                         
+Model 0 - mean only        0.011965 0.000828 0.016969 0.001946
+Model 1 - match context    0.011697 0.000801 0.016762 0.001920
+Model 2 - standard network 0.011714 0.000828 0.016814 0.001926
+Model 3 - proposed         0.011082 0.000747 0.016145 0.001751
+
+Model 3 minus Model 2 (negative = Model 3 better):
+                       mean_difference    ci_low  ci_high  share_folds_model3_better
+MAE_diff_M3_minus_M2         -0.000632 -0.001158 0.000034                   0.960000
+RMSE_diff_M3_minus_M2        -0.000669 -0.001209 0.000311                   0.940000
+
+[done in 2.7 s]

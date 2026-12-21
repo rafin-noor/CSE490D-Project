@@ -1,0 +1,90 @@
+FINAL RESULTS REPORT
+Pressure-Conditioned Passing Efficiency, Network Resilience,
+and Attacking Performance in Football (CSE490D)
+========================================================================
+
+DATA
+------------------------------------------------------------------------
+euro2020: 51 matches, 54,819 passes, 34,355 assessable open-play passes (fitting)
+euro2024: 51 matches, 53,888 passes, 36,287 assessable open-play passes (analysis)
+Euro 2024 team-windows: 1020 in total, 817 eligible.
+
+RESULT 1 - A CALIBRATED PASS-PROBABILITY MODEL
+------------------------------------------------------------------------
+Fitted on Euro 2020: σ = 0.533 s, λ = 30.00 1/s (Spearman et al. 2017: σ = 0.45 s, λ = 4.30 1/s).
+Raw physics model calibration gap: 14.7 points (Euro 2020) and 12.7 points (Euro 2024): the raw model is too pessimistic, as Lecture 10 also found.
+Logistic recalibration fitted on Euro 2020 (a = 1.661, b = 0.690) gives a gap of -0.8 points on Euro 2024 (out of sample).
+Brier score: 0.0740 (Euro 2020), 0.0671 (Euro 2024). Accuracy at 0.5: 0.906 (Euro 2024).
+
+RESULT 2 - EFFICIENCY UNDER PRESSURE (mixed-effects, adjusted for match state, time, volume)
+------------------------------------------------------------------------
+  pass efficiency | majority rule (> 50%)                    -0.0559 (95% CI -0.0873 to -0.0245, p = 0.000484)
+  pass efficiency | continuous share (+10 pp)                -0.0112 (95% CI -0.0151 to -0.0073, p < 0.0001)
+  pass efficiency | median split                             -0.0143 (95% CI -0.0220 to -0.0065, p = 0.000306)
+  xT over expected | majority rule (> 50%)                   +0.0064 (95% CI +0.0038 to +0.0091, p < 0.0001)
+  xT over expected | continuous share (+10 pp)               +0.0008 (95% CI -0.0004 to +0.0020, p = 0.194)
+  xT over expected | median split                            +0.0012 (95% CI -0.0013 to +0.0037, p = 0.354)
+  decision value | majority rule (> 50%)                     -0.0013 (95% CI -0.0031 to +0.0005, p = 0.145)
+  decision value | continuous share (+10 pp)                 +0.0001 (95% CI -0.0001 to +0.0003, p = 0.3)
+  decision value | median split                              +0.0002 (95% CI -0.0002 to +0.0007, p = 0.266)
+  retained efficiency R_T (%) | majority rule (> 50%)        -0.6895 (95% CI -5.9608 to +4.5818, p = 0.798)
+  retained efficiency R_T (%) | continuous share (+10 pp)    +0.2620 (95% CI -0.3843 to +0.9082, p = 0.427)
+  retained efficiency R_T (%) | median split                 +0.4534 (95% CI -0.8144 to +1.7212, p = 0.483)
+Share of windows rated good (95% interval entirely beyond the cut-off):
+  median split: low (n=453)        pass eff 8.8% | xT over exp 4.4% | decision 12.4%
+  median split: high (n=364)       pass eff 5.5% | xT over exp 4.7% | decision 12.9%
+  majority rule: low (n=806)       pass eff 7.4% | xT over exp 4.6% | decision 12.8%
+  majority rule: high (n=11)       pass eff 0.0% | xT over exp 0.0% | decision 0.0%
+Reading: each +10 pp of passes under pressure goes with lower pass efficiency (-0.0112 per 10 pp). Because p already includes defender positions, a negative value means teams execute worse under pressure than the geometry alone predicts.
+
+RESULT 3 - DEPENDENCE ON KEY PLAYERS
+------------------------------------------------------------------------
+Targeted retained efficiency R_T = 59.8% vs random R_R = 77.7% (gap 17.9 pp).
+Targeted removal was worse in 99.9% of windows (Wilcoxon p < 0.0001); same direction as Ichinose et al. (2021): True.
+Two-player removal: R_T2 = 33.7% vs R_R2 = 58.6%.
+Players whose removal costs the most efficiency (mean over ≥ 10 windows):
+  Granit Xhaka (Switzerland): 36.6% loss, top-betweenness in 23 of 42 windows
+  Mykola Matvienko (Ukraine): 36.2% loss, top-betweenness in 7 of 26 windows
+  Kristjan Asllani (Albania): 35.9% loss, top-betweenness in 11 of 20 windows
+  Jakub Moder (Poland): 35.5% loss, top-betweenness in 7 of 15 windows
+  Milan Škriniar (Slovakia): 35.4% loss, top-betweenness in 11 of 28 windows
+
+RESULT 4 - RETAINED EFFICIENCY AND ATTACKING PERFORMANCE
+------------------------------------------------------------------------
+  net xT per possession per +10 pp R_T       +0.00047 (95% CI -0.00084 to +0.00177, p = 0.484)
+  pass efficiency per +10 pp R_T             +0.00573 (95% CI +0.00167 to +0.00979, p = 0.00568)
+  xT over expected per +10 pp R_T            -0.00175 (95% CI -0.00341 to -0.00009, p = 0.0392)
+
+RESULT 5 - VALUE ADDED BY THE PROPOSED METRICS (held-out matches)
+------------------------------------------------------------------------
+  Model 0 - mean only            MAE 0.01196   RMSE 0.01697
+  Model 1 - match context        MAE 0.01170   RMSE 0.01676
+  Model 2 - standard network     MAE 0.01171   RMSE 0.01681
+  Model 3 - proposed             MAE 0.01108   RMSE 0.01614
+  MAE_diff_M3_minus_M2: -0.00063 (fold 2.5-97.5%: -0.00116 to +0.00003); Model 3 better in 96% of folds
+  RMSE_diff_M3_minus_M2: -0.00067 (fold 2.5-97.5%: -0.00121 to +0.00031); Model 3 better in 94% of folds
+
+SENSITIVITY: +10 pp pressure on pass efficiency
+------------------------------------------------------------------------
+  main analysis                                -0.0112 (95% CI -0.0151 to -0.0073, p < 0.0001)  (n = 817)
+  strict coverage (3 m inside camera view)     -0.0127 (95% CI -0.0174 to -0.0081, p < 0.0001)  (n = 817)
+  path-based p (control along the path)        -0.0052 (95% CI -0.0195 to +0.0092, p = 0.481)  (n = 817)
+  raw p (no recalibration)                     +0.0216 (95% CI +0.0154 to +0.0279, p < 0.0001)  (n = 817)
+  Spearman σ, λ instead of fitted              -0.0114 (95% CI -0.0153 to -0.0075, p < 0.0001)  (n = 817)
+  windows shifted by 5 minutes                 -0.0118 (95% CI -0.0161 to -0.0076, p < 0.0001)  (n = 687)
+  loose eligibility (15 / 8 / 40%)             -0.0103 (95% CI -0.0143 to -0.0064, p < 0.0001)  (n = 890)
+  strict eligibility (25 / 12 / 60%)           -0.0126 (95% CI -0.0184 to -0.0068, p < 0.0001)  (n = 738)
+  ! The sign reverses for: raw p (no recalibration). The pressure finding depends on the model being calibrated, so report it with this caveat.
+  ! Not clearly different from 0 for: path-based p (control along the path).
+
+NOTES ON THE METHOD
+------------------------------------------------------------------------
+* Euro 2020 was used only to fit the xT grid, σ, λ and the recalibration; every reported
+  result comes from Euro 2024.
+* The raw physics model under-predicts completion by about 13-15 points. Because pass
+  efficiency compares Σk with Σp, this bias would make almost every window look 'good'.
+  A two-parameter logistic recalibration fitted on Euro 2020 removes it; the raw-p
+  results are kept as a sensitivity check (config.USE_RECALIBRATION).
+* Few windows pass the proposal's '> 50% pressured' rule, so the continuous pressure
+  share and a median split are reported alongside it.
+* All results are associations from observational data, not causal effects.

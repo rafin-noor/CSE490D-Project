@@ -1,0 +1,48 @@
+DATA USED AND DATA REMOVED
+============================================================
+
+EURO2020 - role: fitting
+  Matches: 51 (with 360 data: 51)
+  Events: 192,664
+  Passes (periods 1-4): 54,819
+
+  remove: set-piece pass                                                 -  4,744  ->  50,075 left
+  remove: outcome not judgeable (out/offside/unknown/injury)             -  1,196  ->  48,879 left
+  remove: missing start or end location                                  -     13  ->  48,866 left
+  remove: no 360 freeze frame                                            -  5,790  ->  43,076 left
+  remove: visible area does not cover passer, path and target            -  8,720  ->  34,356 left
+  remove: no visible teammate besides the passer                         -      1  ->  34,355 left
+  USED (assessable open-play passes): 34,355 (62.7% of all passes)
+  Strict-coverage subset (sensitivity): 25,075
+  Completion rate of used passes: 88.1%
+  Pressured by 360 rule (<=2 m): 22.3% | StatsBomb under_pressure tag: 15.4%
+
+EURO2024 - role: analysis
+  Matches: 51 (with 360 data: 51)
+  Events: 187,924
+  Passes (periods 1-4): 53,888
+
+  remove: set-piece pass                                                 -  4,447  ->  49,441 left
+  remove: outcome not judgeable (out/offside/unknown/injury)             -  1,059  ->  48,382 left
+  remove: missing start or end location                                  -      3  ->  48,379 left
+  remove: no 360 freeze frame                                            -  5,300  ->  43,079 left
+  remove: visible area does not cover passer, path and target            -  6,790  ->  36,289 left
+  remove: no visible teammate besides the passer                         -      2  ->  36,287 left
+  USED (assessable open-play passes): 36,287 (67.3% of all passes)
+  Strict-coverage subset (sensitivity): 27,403
+  Completion rate of used passes: 88.4%
+  Pressured by 360 rule (<=2 m): 22.8% | StatsBomb under_pressure tag: 14.3%
+
+Why passes are removed:
+  * Set pieces (corners, free kicks, throw-ins, kick-offs, goal kicks) are not open play.
+  * Out / offside / unknown / injury-clearance outcomes cannot be judged by a control model.
+  * Without a 360 frame there are no defender positions, so p cannot be computed.
+  * If the camera did not see the passer, path and target, unseen defenders could
+    have intercepted, so the pass is not assessable (Section 4.1).
+  * A frame with no visible teammate besides the passer is treated as a camera gap.
+
+Other data used:
+  * Euro 2020 is used ONLY to fit the xT grid and the pass-probability parameters.
+  * Euro 2024 windows use regulation time (periods 1-2); extra time is excluded.
+  * Possessions counted for xT per possession: play patterns ['Regular Play', 'From Counter', 'From Keeper', 'From Goal Kick', 'From Throw In'].
+  * Penalty shoot-outs (period 5) are excluded everywhere.

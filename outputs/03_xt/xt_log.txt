@@ -1,0 +1,15 @@
+
+==============================================================================
+PHASE 3 - FIT xT GRID ON EURO2020 (fitting data only)
+==============================================================================
+Moves (passes + carries): 98,620
+Shots (non-penalty): 1,234; goals: 122
+Converged after 90 iterations (last max change 9.25e-08)
+xT range: 0.0019 to 0.2533; mean 0.0198
+  high-threat zone x-bin 15, y-bin 6: xT = 0.2533
+  high-threat zone x-bin 15, y-bin 5: xT = 0.1920
+  high-threat zone x-bin 14, y-bin 6: xT = 0.1896
+  high-threat zone x-bin 14, y-bin 5: xT = 0.1297
+  high-threat zone x-bin 14, y-bin 7: xT = 0.1063
+
+[done in 1.4 s]

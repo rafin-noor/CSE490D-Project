@@ -1,0 +1,16 @@
+,euro2020,euro2024
+role,fitting,analysis
+matches,51,51
+matches_with_360,51,51
+events,192664,187924
+passes,54819,53888
+open_play_passes,50075,49441
+passes_with_frame,46237,46202
+assessable_passes,34355,36287
+assessable_strict,25075,27403
+completion_rate_assessable_pct,88.1,88.4
+pressured_360_pct,22.3,22.8
+under_pressure_tag_pct,15.4,14.3
+possessions,8839,8041
+eligible_possessions,6632,5896
+goals,142,117

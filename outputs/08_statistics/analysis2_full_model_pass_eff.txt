@@ -1,0 +1,20 @@
+          Mixed Linear Model Regression Results
+=========================================================
+Model:              MixedLM Dependent Variable: pass_eff 
+No. Observations:   817     Method:             REML     
+No. Groups:         24      Scale:              0.0026   
+Min. group size:    15      Log-Likelihood:     1224.1157
+Max. group size:    63      Converged:          Yes      
+Mean group size:    34.0                                 
+---------------------------------------------------------
+               Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+---------------------------------------------------------
+Intercept       0.964    0.013 72.392 0.000  0.938  0.990
+RT_10           0.006    0.002  2.765 0.006  0.002  0.010
+pressure_10    -0.011    0.002 -5.708 0.000 -0.015 -0.007
+share_leading   0.028    0.006  5.047 0.000  0.017  0.039
+share_trailing -0.004    0.005 -0.678 0.498 -0.014  0.007
+window          0.000    0.001  0.645 0.519 -0.001  0.002
+volume_10       0.002    0.001  2.092 0.036  0.000  0.004
+team_match Var  0.000    0.002                           
+=========================================================

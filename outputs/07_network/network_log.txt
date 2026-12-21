@@ -1,0 +1,36 @@
+
+==============================================================================
+PHASE 7 - PASSING NETWORKS AND RETAINED EFFICIENCY (EURO2024)
+==============================================================================
+Networks built: 1011; eligible windows with a network: 817
+
+                       mean   std    min    50%    max
+global_efficiency     0.776 0.263  0.262  0.737  1.891
+density               0.302 0.083  0.144  0.291  0.589
+RT_pct               59.809 9.563 22.415 61.442 80.505
+RR_pct               77.744 2.334 66.206 78.214 82.840
+dependence_pct       17.935 8.357 -0.122 16.444 49.713
+RT2_pct              33.701 9.602  2.477 33.963 60.995
+RR2_pct              58.560 3.685 41.913 59.250 67.312
+grund_centralisation  0.118 0.042  0.017  0.112  0.292
+n_players            10.763 0.759  8.000 11.000 14.000
+
+Benchmark vs Ichinose et al. (2021):
+       removal  mean_RT_pct  mean_RR_pct  share_windows_targeted_worse  wilcoxon_stat  wilcoxon_p  same_direction_as_ichinose_2021
+0   one player      59.8094      77.7440                        0.9988         1.0000      0.0000                             True
+1  two players      33.7014      58.5603                        1.0000         0.0000      0.0000                             True
+
+Top 10 key players (mean efficiency loss when removed):
+ player_id                  player        team  windows  mean_loss_pct  max_loss_pct  times_top_betweenness  mean_betweenness
+      3500            Granit Xhaka Switzerland       42          36.59         63.20                     23              0.29
+     18617        Mykola Matvienko     Ukraine       26          36.20         59.64                      7              0.26
+     57303        Kristjan Asllani     Albania       20          35.87         56.55                     11              0.30
+     29480             Jakub Moder      Poland       15          35.48         51.25                      7              0.29
+      6990          Milan Škriniar    Slovakia       28          35.43         62.56                     11              0.24
+     31908    Andrei Burcă Andonie     Romania       21          34.62         67.99                      5              0.24
+    114832             Zeno Debast     Belgium       10          34.39         45.21                      5              0.30
+     40920           Márton Dárdai     Hungary       13          34.36         71.79                      3              0.27
+      3077          Jan Vertonghen     Belgium       25          33.59         65.45                      6              0.22
+     42106 Gonçalo Bernardo Inácio    Portugal       13          33.46         60.81                      4              0.26
+
+[done in 2.6 s]

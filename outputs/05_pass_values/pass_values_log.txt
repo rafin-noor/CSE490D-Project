@@ -1,0 +1,24 @@
+
+==============================================================================
+PHASE 5 - SCORE EURO2024 PASSES WITH THE FIXED MODELS
+==============================================================================
+Using σ = 0.533, λ = 30.000, recalibration = True (all fitted on euro2020)
+Assessable open-play passes: 36,287 of 53,888
+Successful moves with ΔxT (passes + carries): 86,084
+
+Out-of-sample calibration on Euro 2024:
+                            raw physics p  used p (recalibrated)  Spearman values  used p, strict coverage  used p, pressured passes  used p, not pressured
+n_passes                       36287.0000             36287.0000       36287.0000               27403.0000                 8272.0000             28015.0000
+mean_predicted_p                   0.7570                 0.8929           0.8920                   0.8937                    0.8324                 0.9107
+actual_completion_rate             0.8844                 0.8844           0.8844                   0.8784                    0.7689                 0.9185
+calibration_gap_points            12.7400                -0.8450          -0.7624                  -1.5289                   -6.3540                 0.7817
+brier_score                        0.0945                 0.0671           0.0672                   0.0683                    0.1172                 0.0523
+accuracy_at_0.5                    0.8703                 0.9058           0.9057                   0.9039                    0.8269                 0.9291
+log_loss_per_pass                  0.3138                 0.2194           0.2209                   0.2224                    0.3609                 0.1776
+mean_p_completed                   0.8192                 0.9292           0.9279                   0.9307                    0.9032                 0.9356
+mean_p_incomplete                  0.2815                 0.6148           0.6175                   0.6264                    0.5968                 0.6298
+expected_calibration_error         0.1274                 0.0338           0.0354                   0.0369                    0.0734                 0.0234
+
+Mean p = 0.893; completion = 0.884; mean VA = 0.00206; mean ΔxT = 0.00463
+
+[done in 3.0 s]

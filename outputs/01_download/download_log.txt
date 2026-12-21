@@ -1,0 +1,32 @@
+
+==============================================================================
+PHASE 1 - DOWNLOAD STATSBOMB OPEN DATA
+==============================================================================
+euro2020: competition 55, season 43 -> 51 matches (fitting)
+  euro2020: 30/153 files ready
+  euro2020: 60/153 files ready
+  euro2020: 90/153 files ready
+  euro2020: 120/153 files ready
+  euro2020: 150/153 files ready
+  euro2020: 153/153 files ready
+euro2024: competition 55, season 282 -> 51 matches (analysis)
+  euro2024: 30/153 files ready
+  euro2024: 60/153 files ready
+  euro2024: 90/153 files ready
+  euro2024: 120/153 files ready
+  euro2024: 150/153 files ready
+  euro2024: 153/153 files ready
+
+==============================================================================
+SUMMARY
+==============================================================================
+                        files  available  mb_on_disk
+tournament kind                                     
+euro2020   events          51         51        14.5
+           lineups         51         51         0.1
+           three-sixty     51         51        51.0
+euro2024   events          51         51        14.2
+           lineups         51         51         0.1
+           three-sixty     51         51        53.2
+
+[done in 51.8 s]

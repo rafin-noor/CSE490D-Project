@@ -1,0 +1,27 @@
+
+==============================================================================
+PHASE 4 - FIT PASS-PROBABILITY MODEL ON EURO2020
+==============================================================================
+Check: proposal Figure 2 worked example gives p = 0.742 (proposal: 0.74)
+Assessable open-play passes used for fitting: 34,355 (completion rate 0.881)
+Coarse grid: 99 parameter pairs in 27.3 s -> best sigma = 0.550, lambda = 30.000 (NLL/pass 0.3757)
+Fine grid: 49 parameter pairs in 4.6 s -> best sigma = 0.533, lambda = 30.000 (NLL/pass 0.3758)
+Note: λ reached the top of the grid. The likelihood is almost flat for λ ≥ 4.3 (NLL/pass varies by only 0.0056), so λ is weakly identified: once the first player arrives, control is decided quickly.
+
+Raw model is off by 14.7 points on average (Lecture 10 reports the same kind of gap).
+Logistic recalibration fitted on Euro 2020: a = 1.661 (SE 0.021), b = 0.690 (SE 0.011). p* = 1/(1+exp(-(a + b·logit(p))))
+
+Calibration on Euro 2020 (all assessable passes):
+                            fitted raw (σ=0.53, λ=30.00)  fitted + recalibration (used)  Spearman et al. (σ=0.45, λ=4.30)
+n_passes                                      34355.0000                     34355.0000                        34355.0000
+mean_predicted_p                                  0.7332                         0.8805                            0.7288
+actual_completion_rate                            0.8805                         0.8805                            0.8805
+calibration_gap_points                           14.7380                         0.0000                           15.1726
+brier_score                                       0.1128                         0.0740                            0.1132
+accuracy_at_0.5                                   0.8420                         0.8968                            0.8417
+log_loss_per_pass                                 0.3758                         0.2427                            0.3781
+mean_p_completed                                  0.7945                         0.9171                            0.7893
+mean_p_incomplete                                 0.2807                         0.6112                            0.2826
+expected_calibration_error                        0.1474                         0.0271                            0.1517
+
+[done in 49.2 s]
