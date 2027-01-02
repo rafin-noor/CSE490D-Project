@@ -1,9 +1,7 @@
 numpy>=1.26
 pandas>=2.2
-matplotlib>=3.9
 scipy>=1.13
-networkx>=3.2
+matplotlib>=3.9
 statsmodels>=0.14
 scikit-learn>=1.4
 requests>=2.31
-mplsoccer>=1.2

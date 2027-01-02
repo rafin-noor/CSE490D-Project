@@ -1,4 +1,0 @@
-model,term,estimate,ci_low,ci_high,p_value,n_windows,method,outcome
-net xT per possession per +10 pp R_T,RT_10,0.000465,-0.000837,0.001768,0.483757,817,mixed effects,net xT per possession
-pass efficiency per +10 pp R_T,RT_10,0.005726,0.001668,0.009785,0.005685,817,mixed effects,pass efficiency
-xT over expected per +10 pp R_T,RT_10,-0.001747,-0.003407,-0.000087,0.039157,817,OLS (match-clustered SE),xT over expected

@@ -1,0 +1,22 @@
+step,removed,left,left_pct,tournament
+all passes,0,54819,100.0,Euro 2020
+set-piece pass,4744,50075,91.3,Euro 2020
+"offside, unknown or injury",436,49639,90.6,Euro 2020
+no location or zero length,13,49626,90.5,Euro 2020
+no 360 photo,5893,43733,79.8,Euro 2020
+not fully in camera view,9002,34731,63.4,Euro 2020
+no team-mate in view,1,34730,63.4,Euro 2020
+all passes,0,53888,100.0,Euro 2024
+set-piece pass,4447,49441,91.7,Euro 2024
+"offside, unknown or injury",357,49084,91.1,Euro 2024
+no location or zero length,3,49081,91.1,Euro 2024
+no 360 photo,5389,43692,81.1,Euro 2024
+not fully in camera view,6870,36822,68.3,Euro 2024
+no team-mate in view,2,36820,68.3,Euro 2024
+all passes,0,68515,100.0,World Cup 2022
+set-piece pass,6263,62252,90.9,World Cup 2022
+"offside, unknown or injury",560,61692,90.0,World Cup 2022
+no location or zero length,7,61685,90.0,World Cup 2022
+no 360 photo,7571,54114,79.0,World Cup 2022
+not fully in camera view,10431,43683,63.8,World Cup 2022
+no team-mate in view,2,43681,63.8,World Cup 2022

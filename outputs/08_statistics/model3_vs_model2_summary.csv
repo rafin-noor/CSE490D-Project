@@ -1,3 +1,0 @@
-,mean_difference,ci_low,ci_high,share_folds_model3_better
-MAE_diff_M3_minus_M2,-0.000632,-0.001158,0.000034,0.960000
-RMSE_diff_M3_minus_M2,-0.000669,-0.001209,0.000311,0.940000

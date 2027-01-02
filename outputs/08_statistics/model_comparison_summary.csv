@@ -1,7 +1,0 @@
-,MAE,MAE,RMSE,RMSE
-,mean,std,mean,std
-model,,,,
-Model 0 - mean only,0.011965,0.000828,0.016969,0.001946
-Model 1 - match context,0.011697,0.000801,0.016762,0.001920
-Model 2 - standard network,0.011714,0.000828,0.016814,0.001926
-Model 3 - proposed,0.011082,0.000747,0.016145,0.001751

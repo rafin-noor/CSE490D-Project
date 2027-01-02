@@ -1,0 +1,8 @@
+output,team,verdict,same_side,AVERAGE_in
+1,Germany,GOOD,11 of 11,
+1,Spain,PROBABLY GOOD,8 of 11,"machine learning, more facts, one match less"
+1,Romania,PROBABLY BAD,9 of 11,"more facts, one match less"
+1,Slovenia,BAD,11 of 11,
+2,Albania,GOOD,4 of 5,one match less
+2,Switzerland,PROBABLY GOOD,2 of 5,"plain count, own shuffles only, one match less"
+2,England,PROBABLY BAD,3 of 5,"starting eleven, one match less"

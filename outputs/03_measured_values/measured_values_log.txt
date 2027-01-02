@@ -1,0 +1,44 @@
+==============================================================================
+PHASE 3 - MEASURE ALL VALUES FROM EURO 2020
+==============================================================================
+
+A. BALL. Speed = pass length / time from kick to arrival (metres per second)
+     height  passes  slowest_5pct  typical  fastest_5pct
+Ground Pass 28067.0           5.5     11.0          18.8
+  High Pass  2967.0           4.2     11.8          21.4
+   Low Pass  3321.0           4.4     10.4          26.1
+   Time a ball needs for a distance (seconds), fitted on completed passes: seconds = a * metres ^ b
+     height  5 m  10 m  20 m  30 m  40 m
+Ground Pass 0.75  1.06  1.49  1.82  2.10
+  High Pass 1.08  1.42  1.86  2.18  2.45
+   Low Pass 0.82  1.11  1.50  1.79  2.03
+
+B. RUNNING SPEED = distance / time of 6,053 runs of at least 10 m
+   top running speed (95th percentile): 8.11 m/s
+   other lengths of run and other percentiles (metres per second):
+ shortest_run_m  runs  percentile_90  percentile_95  percentile_98
+              5 14545           6.82           7.91           9.96
+              8  8252           7.06           8.12           9.87
+             10  6053           7.15           8.11           9.82
+             15  2737           7.33           8.22           9.57
+             20  1311           7.50           8.30           9.53
+             30   346           7.81           8.26           9.83
+
+C. REACTION TIMES, from distance, ball travel time and who got the ball
+   (they include the time a player needs to get up to speed)
+   passing team   0.96 s
+   defending team 1.48 s
+   spread of arrival times 0.46 s
+
+D. PRESSURE DISTANCE: 3.0 m. This line separates "under pressure" from "free" best.
+   But pressure is not only yes or no: the exact distance explains completion even better (gain in log-likelihood
+   362 against 270). So the model uses metres, and the line is used to name a pass "under pressure".
+
+ALL MEASURED VALUES (low and high: 95% range)
+                           value  measured  low_95  high_95 unit  same_in_Euro 2024  same_in_World Cup 2022
+               top running speed      8.11    7.88     8.33  m/s               7.91                    8.21
+     reaction time, passing team      0.96    0.88     1.05    s               0.88                    0.93
+   reaction time, defending team      1.48    1.39     1.58    s               1.30                    1.36
+         spread of arrival times      0.46    0.44     0.48    s               0.39                    0.43
+ball time for 20 m on the ground      1.49    1.46     1.51    s               1.49                    1.48
+               pressure distance      3.00    1.92     4.08    m               2.50                    3.30

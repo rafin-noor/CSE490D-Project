@@ -1,9 +1,9 @@
 """
-Run the whole CSE490D pipeline in order.
+Run the whole project.
 
-    python run_all.py                 # every phase (downloads only missing files)
-    python run_all.py --from 4        # start at phase 4 (earlier outputs must exist)
-    python run_all.py --only 8        # run a single phase
+    python run_all.py              every phase (downloads only files that are missing)
+    python run_all.py --from 6     start at phase 6 (the earlier phases must have run once)
+    python run_all.py --only 10    one phase
 """
 from __future__ import annotations
 
@@ -14,42 +14,41 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PHASES = [
-    (1, "01_download_data.py", "Download and cache StatsBomb data"),
-    (2, "02_eda_cleaning.py", "Exploratory data analysis and cleaning"),
-    (3, "03_fit_xt.py", "Fit the xT grid on Euro 2020"),
-    (4, "04_fit_pass_model.py", "Fit the pass-probability model on Euro 2020"),
-    (5, "05_score_euro2024.py", "Score Euro 2024 passes (p, PC, ΔxT, VA)"),
-    (6, "06_team_windows.py", "Team windows and verdict metrics"),
-    (7, "07_network_resilience.py", "Passing networks and retained efficiency"),
-    (8, "08_statistical_analysis.py", "Statistical analysis and model comparison"),
-    (9, "09_final_report.py", "Final results report"),
-]
+PHASES = {
+    1: ("01_download_data.py", "Download the matches"),
+    2: ("02_clean_and_explore.py", "Clean the data and look at it"),
+    3: ("03_measure_values.py", "Measure speeds, reaction times and pressure distance"),
+    4: ("04_pass_model.py", "Finish the pass model and test it"),
+    5: ("05_score_passes.py", "Score every pass"),
+    6: ("06_output1_passing_under_pressure.py", "OUTPUT 1: passing under pressure"),
+    7: ("07_output2_network_resilience.py", "OUTPUT 2: network resilience"),
+    8: ("08_supporting_results.py", "Supporting results"),
+    9: ("09_final_verdict.py", "The two outputs and the final verdict"),
+    10: ("10_recheck.py", "Recheck everything"),
+}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--from", dest="start", type=int, default=1, help="first phase to run (1-9)")
-    ap.add_argument("--only", type=int, default=None, help="run just this phase")
+    ap.add_argument("--from", dest="start", type=int, default=1, choices=PHASES, metavar="N")
+    ap.add_argument("--only", type=int, choices=PHASES, metavar="N")
     args = ap.parse_args()
 
-    todo = [p for p in PHASES if (p[0] == args.only if args.only else p[0] >= args.start)]
-    timings = []
-    for num, script, label in todo:
-        print(f"\n{'#' * 78}\n# PHASE {num}: {label}  ({script})\n{'#' * 78}", flush=True)
+    times = []
+    for n, (script, title) in PHASES.items():
+        if (args.only and n != args.only) or (not args.only and n < args.start):
+            continue
+        print(f"\n{'#' * 78}\n# PHASE {n} of {len(PHASES)}: {title}\n{'#' * 78}", flush=True)
         t0 = time.time()
-        res = subprocess.run([sys.executable, str(ROOT / script)], cwd=ROOT)
-        dt = time.time() - t0
-        timings.append((num, label, dt, res.returncode))
-        if res.returncode != 0:
-            print(f"\nPhase {num} failed (exit code {res.returncode}). Fix the error above and rerun with "
-                  f"`python run_all.py --from {num}`.")
-            sys.exit(res.returncode)
-    print("\nSUMMARY")
-    for num, label, dt, rc in timings:
-        print(f"  phase {num}: {label:<45} {dt:7.1f} s")
-    print(f"  total: {sum(t[2] for t in timings):.1f} s.  Results are in the outputs/ folder; "
-          f"start with outputs/09_report/final_results_report.txt")
+        code = subprocess.run([sys.executable, str(ROOT / script)], cwd=ROOT).returncode
+        if code:
+            sys.exit(f"\nPhase {n} stopped. Fix the error above, then run: python run_all.py --from {n}")
+        times.append((n, title, time.time() - t0))
+
+    print("\nDONE")
+    for n, title, seconds in times:
+        print(f"  phase {n:>2}  {title:<55}{seconds:6.0f} s")
+    print(f"  total {sum(t[2] for t in times) / 60:.1f} minutes. The two outputs and the verdict are in outputs/FINAL/")
 
 
 if __name__ == "__main__":

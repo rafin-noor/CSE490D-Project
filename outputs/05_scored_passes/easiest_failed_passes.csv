@@ -1,0 +1,21 @@
+match_id,minute,team,player,recipient,x,y,end_x,end_y,receiver_x,receiver_y,receiver_from,to_receiver,height,space,pressured,completed,p_positions,expected,choice
+3942226,16,Germany,Emre Can,,34.475,51.510,39.725,37.315,51.944,8.590,line of the kick,46.339,Ground Pass,1.432,1,0,1.000,1.000,0.002
+3930176,53,Germany,Robert Andrich,Maximilian Mittelstädt,56.262,36.125,88.025,0.085,65.904,10.913,recorded,26.993,Ground Pass,9.617,0,0,0.998,0.999,0.003
+3938642,48,Georgia,Giorgi Mamardashvili,Kvara,11.638,28.050,63.700,6.375,47.523,2.219,recorded,44.215,Ground Pass,5.182,0,0,1.000,0.999,0.004
+3930174,87,Turkey,Merih Demiral,Barış Alper Yılmaz,55.125,51.680,81.462,67.915,69.885,66.303,recorded,20.777,Ground Pass,8.655,0,0,0.998,0.999,0.002
+3930171,0,England,Kieran Trippier,Phil Foden,40.163,2.550,44.100,2.295,50.067,-0.685,recorded,10.419,Ground Pass,8.441,0,0,0.998,0.999,0.001
+3941020,55,Portugal,Pepe,Rúben Dias,56.000,24.990,57.488,67.745,63.389,50.612,recorded,26.666,Ground Pass,9.240,0,0,0.997,0.999,0.001
+3942819,73,Netherlands,Xavi Simons,Cody Gakpo,62.212,33.660,78.050,16.830,65.996,7.761,recorded,26.174,Ground Pass,8.955,0,0,0.997,0.999,0.000
+3941020,96,Portugal,Pepe,Francisco Conceição,49.000,41.055,78.138,67.915,73.464,64.211,recorded,33.685,Ground Pass,9.982,0,0,0.995,0.998,0.005
+3941022,65,Austria,Christoph Baumgartner,Stefan Posch,75.250,59.245,99.837,60.095,82.552,66.556,recorded,10.333,Ground Pass,5.514,0,0,0.999,0.998,0.000
+3930183,49,Romania,Nicusor Bancu,Florinel Coman,8.575,3.230,12.688,2.890,26.704,8.628,recorded,18.916,Ground Pass,3.820,0,0,0.999,0.998,0.004
+3938642,27,Georgia,Lasha Dvali,Georges Mikautadze,16.975,23.800,45.238,21.845,48.286,29.903,recorded,31.900,Ground Pass,4.348,0,0,0.999,0.997,0.006
+3941019,56,Belgium,Arthur Theate,Jérémy Doku,57.312,21.165,63.525,17.850,68.592,2.221,recorded,22.048,Ground Pass,5.809,0,0,0.998,0.997,0.001
+3941018,87,Georgia,Nika Kvekveskiri,Georgiy Tsitaishvili,65.538,52.615,82.600,60.860,81.402,68.004,recorded,22.102,Ground Pass,8.414,0,0,0.994,0.997,0.004
+3930167,46,Croatia,Mateo Kovačić,Ivan Perišić,59.500,22.355,91.175,13.515,76.073,4.038,recorded,24.701,Ground Pass,7.559,0,0,0.996,0.997,0.002
+3930172,51,Italy,Alessandro Bastoni,Giovanni Di Lorenzo,10.062,45.390,13.562,52.530,16.841,59.291,recorded,15.465,Ground Pass,1.818,1,0,1.000,0.997,-0.000
+3941021,46,Netherlands,Tijjani Reijnders,Stefan de Vrij,22.750,43.775,27.125,52.445,22.598,55.301,recorded,11.527,Ground Pass,4.216,0,0,0.999,0.996,-0.001
+3930172,4,Spain,Robin Le Normand,,29.662,23.460,39.725,26.605,50.593,38.885,line of the kick,26.000,Ground Pass,2.975,1,0,0.999,0.996,0.004
+3930184,30,Czech Republic,Tomáš Holeš,Vladimír Coufal,33.250,61.880,35.350,61.540,53.616,60.198,recorded,20.435,Ground Pass,1.001,1,0,1.000,0.996,0.004
+3942349,114,Portugal,Pepe,Nuno Mendes,23.800,14.110,50.225,0.085,38.659,6.312,recorded,16.781,Ground Pass,9.081,0,0,0.986,0.996,0.001
+3941018,29,Spain,Fabián Ruiz,Nico Williams,66.587,21.760,79.800,9.690,80.821,2.484,recorded,23.962,Ground Pass,8.317,0,0,0.993,0.996,0.001

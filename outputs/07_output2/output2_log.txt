@@ -1,0 +1,68 @@
+==============================================================================
+PHASE 7 - OUTPUT 2: NETWORK RESILIENCE
+==============================================================================
+score = network left without the key player / network expected to be left   (1.00 = like the other teams)
+
+Euro 2024: without the key player 70.1% of the network is left, shuffled networks keep 70.7%. {'AVERAGE': 21, 'GOOD': 1, 'PROBABLY GOOD': 1, 'PROBABLY BAD': 1}
+   One match moves a team's score by 3.1% up or down, shuffling alone by 2.1%. The verdicts count the whole swing as luck.
+          team  matches           key_player  key_in_matches  left_pct  shuffled_pct  expected_pct  score       verdict  by_luck_pct
+       Albania        3     Kristjan Asllani               3    69.005        66.393        65.644  1.051          GOOD        0.629
+   Switzerland        5         Granit Xhaka               3    67.873        66.273        65.569  1.035 PROBABLY GOOD        1.735
+       Germany        5           Toni Kroos               3    70.798        69.732        69.021  1.026       AVERAGE        7.862
+       Georgia        4 Giorgi Kochorashvili               3    73.343        72.525        71.798  1.022       AVERAGE       18.270
+      Slovakia        4       Milan Škriniar               2    67.775        67.148        66.482  1.019       AVERAGE       22.899
+         Spain        7      Aymeric Laporte               3    72.330        72.168        71.476  1.012       AVERAGE       34.044
+        Turkey        5     Hakan Çalhanoğlu               3    72.576        72.551        71.858  1.010       AVERAGE       49.238
+   Netherlands        6      Virgil van Dijk               3    70.035        70.079        69.413  1.009       AVERAGE       50.429
+       Hungary        3       András Schäfer               2    75.176        75.419        74.714  1.006       AVERAGE       73.656
+       Austria        4          Kevin Danso               2    75.142        75.570        74.868  1.004       AVERAGE       82.005
+       Belgium        4       Jan Vertonghen               1    65.151        65.572        64.963  1.003       AVERAGE       85.797
+         Italy        4       Nicolò Fagioli               1    70.501        71.271        70.629  0.998       AVERAGE       90.991
+       Romania        4 Andrei Burcă Andonie               2    71.637        72.580        71.936  0.996       AVERAGE       79.671
+       Denmark        4   Jannik Vestergaard               2    71.637        72.585        71.937  0.996       AVERAGE       79.569
+Czech Republic        3          Tomáš Holeš               1    71.827        73.164        72.528  0.990       AVERAGE       59.931
+        Poland        3          Jakub Moder               1    70.765        72.110        71.481  0.990       AVERAGE       58.629
+       Ukraine        3     Mykola Matvienko               3    64.910        66.176        65.604  0.989       AVERAGE       56.625
+        France        6  Aurélien Tchouaméni               2    67.219        68.922        68.340  0.984       AVERAGE       22.155
+        Serbia        3    Nikola Milenković               2    68.795        70.814        70.232  0.980       AVERAGE       26.634
+      Slovenia        4        Žan Karničnik               4    70.516        72.743        72.150  0.977       AVERAGE       16.038
+      Portugal        5                 Pepe               2    67.338        69.467        68.899  0.977       AVERAGE       12.024
+       Croatia        3          Luka Modrić               1    68.323        70.606        70.036  0.976       AVERAGE       18.507
+       England        7          Kyle Walker               3    69.349        71.762        71.185  0.974  PROBABLY BAD        4.061
+      Scotland        3       Kieran Tierney               2    69.593        72.547        71.987  0.967       AVERAGE        7.194
+
+World Cup 2022: without the key player 69.3% of the network is left, shuffled networks keep 70.8%. {'AVERAGE': 30, 'GOOD': 1, 'BAD': 1}
+   One match moves a team's score by 3.8% up or down, shuffling alone by 2.1%. The verdicts count the whole swing as luck.
+         team  matches           key_player  key_in_matches  left_pct  shuffled_pct  expected_pct  score verdict  by_luck_pct
+      Croatia        7       Joško Gvardiol               1    70.041        68.638        67.068  1.044    GOOD        0.489
+   Costa Rica        3        Joel Campbell               1    69.249        68.171        66.613  1.040 AVERAGE        9.056
+  South Korea        4        Hwang In-Beom               2    72.329        71.260        69.645  1.039 AVERAGE        5.690
+ Saudi Arabia        3       Mohammed Kanoo               2    74.138        73.346        71.694  1.034 AVERAGE       14.078
+      Uruguay        3    Federico Valverde               1    70.723        70.246        68.668  1.030 AVERAGE       19.605
+        Japan        4         Maya Yoshida               2    69.827        69.412        67.853  1.029 AVERAGE       15.094
+    Argentina        7     Nicolás Otamendi               5    70.358        70.672        69.111  1.018 AVERAGE       24.520
+       Serbia        3   Strahinja Pavlović               1    71.472        71.854        70.268  1.017 AVERAGE       45.783
+        Ghana        3        Thomas Partey               2    68.954        69.579        68.057  1.013 AVERAGE       56.723
+       Canada        3         Kamal Miller               2    69.955        70.650        69.108  1.012 AVERAGE       59.474
+         Iran        3       Ramin Rezaeian               1    73.775        74.534        72.906  1.012 AVERAGE       60.509
+  Switzerland        4        Silvan Widmer               1    71.451        72.341        70.764  1.010 AVERAGE       62.890
+     Portugal        5                 Pepe               1    74.314        75.265        73.625  1.009 AVERAGE       60.509
+     Cameroon        3 André Zambo Anguissa               2    68.351        69.302        67.798  1.008 AVERAGE       72.381
+       France        7  Aurélien Tchouaméni               3    70.148        71.480        69.935  1.003 AVERAGE       84.401
+       Brazil        5           Marquinhos               1    70.622        72.032        70.477  1.002 AVERAGE       90.951
+        Qatar        3      Boualem Khoukhi               2    66.376        67.736        66.273  1.002 AVERAGE       94.616
+      Germany        3       Joshua Kimmich               1    68.888        70.884        69.374  0.993 AVERAGE       76.089
+    Australia        4           Kye Rowles               2    71.392        73.464        71.900  0.993 AVERAGE       72.482
+       Mexico        3         César Montes               2    65.694        67.610        66.172  0.993 AVERAGE       75.355
+United States        4     Walker Zimmerman               2    69.110        71.364        69.856  0.989 AVERAGE       59.442
+       Poland        4   Jakub Piotr Kiwior               4    69.757        72.239        70.715  0.986 AVERAGE       50.044
+      Tunisia        3       Yassine Meriah               3    68.142        70.711        69.224  0.984 AVERAGE       49.773
+      Morocco        7        Achraf Hakimi               3    69.866        72.613        71.092  0.983 AVERAGE       26.550
+  Netherlands        5       Jurriën Timber               3    70.217        73.072        71.542  0.981 AVERAGE       30.604
+      Senegal        4      Youssouf Sabaly               3    67.973        71.251        69.780  0.974 AVERAGE       19.834
+      England        5          John Stones               2    65.416        68.787        67.369  0.971 AVERAGE       11.006
+      Ecuador        3       Piero Hincapié               1    61.411        64.633        63.300  0.970 AVERAGE       19.740
+      Denmark        3  Andreas Christensen               2    66.360        69.984        68.549  0.968 AVERAGE       16.694
+        Wales        3            Joe Rodon               1    65.666        69.428        68.011  0.966 AVERAGE       13.561
+      Belgium        3   Leander Dendoncker               1    65.787        69.604        68.182  0.965 AVERAGE       12.852
+        Spain        4                Rodri               2    61.729        66.640        65.323  0.945     BAD        0.692

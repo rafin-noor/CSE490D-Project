@@ -1,5 +1,0 @@
-group,pass efficiency good %,xT over expected good %,decision value good %,pass efficiency bad %,xT over expected bad %,decision value bad %
-median split: low (n=453),8.83,4.42,12.36,2.43,7.95,1.99
-median split: high (n=364),5.49,4.67,12.91,4.67,9.62,3.02
-majority rule: low (n=806),7.44,4.59,12.78,3.35,8.81,2.48
-majority rule: high (n=11),0.00,0.00,0.00,9.09,0.00,0.00

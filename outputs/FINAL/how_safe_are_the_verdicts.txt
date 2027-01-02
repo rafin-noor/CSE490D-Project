@@ -1,0 +1,55 @@
+HOW SAFE ARE THE VERDICTS? EURO 2024
+==============================================================================
+Every verdict was worked out again with one thing changed. A verdict is safe if the team stays on the
+same side (good or bad) in every test.
+
+OUTPUT 1, 11 tests
+  team      verdict        same_side  AVERAGE_in
+  Germany   GOOD           11 of 11
+  Spain     PROBABLY GOOD  8 of 11    machine learning, more facts, one match less
+  Romania   PROBABLY BAD   9 of 11    more facts, one match less
+  Slovenia  BAD            11 of 11
+
+  Teams that change sides: none.
+  AVERAGE teams that get a verdict in some tests, and in how many: good side: Croatia 1; bad side:
+  Belgium 1, Czech Republic 1, Georgia 1, Poland 1, Slovakia 1.
+
+  What each test changes:
+    slower running     a lower running speed, the one that 1 in 10 long runs beats
+    faster running     a higher running speed, the one that 1 in 50 long runs beats
+    other values       speed, reaction times, spread and ball time measured in the other test
+                       tournament, not in Euro 2020
+    one receiver rule  the receiver of every pass is found in the same way (line of the kick),
+                       completed or not
+    no balls out       passes that went out of play are left out
+    Euro 2020 model    the pass model learns from the teams of Euro 2020, not from the other teams
+                       of this tournament
+    machine learning   machine learning instead of the formula
+    more facts         the model also knows how many passes came before in the attack, how the
+                       attack began, the score, and whether the pass is a cross, a cut-back or a
+                       through ball
+    opponents          corrected for how hard each opponent makes passing
+    no photos          no 360 photos at all: every open-play pass counts, also those outside the
+                       camera view
+    one match less     without any one match. Shown is the weakest verdict that comes out
+
+OUTPUT 2, 5 tests
+  team         verdict        same_side  AVERAGE_in
+  Albania      GOOD           4 of 5     one match less
+  Switzerland  PROBABLY GOOD  2 of 5     plain count, own shuffles only, one match less
+  England      PROBABLY BAD   3 of 5     starting eleven, one match less
+
+  Teams that change sides: none.
+  AVERAGE teams that get a verdict in some tests, and in how many: good side: Georgia 1; bad side:
+  Portugal 1, Scotland 1, Slovenia 1.
+
+  What each test changes:
+    other shuffles     other random numbers for the shuffled networks
+    plain count        every pass counts 1, not its completion chance
+    starting eleven    only passes between players of the starting eleven
+    own shuffles only  compared with its own shuffled networks, not with the other teams
+    one match less     without any one match. Shown is the weakest verdict that comes out
+
+OPPONENTS
+  How much an opponent changes the odds that a pass is completed: hardest Spain -22%, Denmark -10%,
+  Germany -9%; easiest Georgia +18%, Belgium +11%, Ukraine +8%.

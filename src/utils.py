@@ -1,4 +1,4 @@
-"""Shared helpers: folders, logging, JSON I/O, coordinates and plotting."""
+"""Shared helpers: folders, log files, saving and loading, and plotting."""
 from __future__ import annotations
 
 import gzip
@@ -9,69 +9,82 @@ from pathlib import Path
 
 import matplotlib
 
-matplotlib.use("Agg")  # save figures to files; no window needed
+matplotlib.use("Agg")   # figures go straight to files
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import config as C  # noqa: E402
 
+# ------------------------------------------------------------------ colours
+INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
+BLUE, ORANGE, AQUA, GREY = "#257de0", "#f47230", "#00b894", "#b4b4b4"
+GOOD, BAD = "#0aac23", "#dc3c3d"
+TAG_COLOR = {"euro2020": AQUA, "euro2024": BLUE, "wc2022": ORANGE}
+SEQUENTIAL = LinearSegmentedColormap.from_list("blues", ["#f2f8ff", "#9dc8f7", "#338ced", "#0e3d7e"])
+DIVERGING = LinearSegmentedColormap.from_list("blue_red", ["#1757ac", "#84b9f3", "#efefef", "#f09a9a", "#b3292b"])
+
 plt.rcParams.update({
-    "figure.dpi": 110,
-    "savefig.dpi": C.FIG_DPI,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-    "axes.titlesize": 12,
-    "axes.labelsize": 10,
-    "font.size": 10,
+    "font.family": "DejaVu Sans",          # comes with matplotlib, so figures look the same on every computer
+    "figure.dpi": 110, "savefig.dpi": C.FIG_DPI, "font.size": 10,
+    "text.color": INK, "axes.labelcolor": MUTED, "axes.edgecolor": "#bdbdbd",
+    "xtick.color": MUTED, "ytick.color": MUTED, "axes.titlesize": 12,
+    "axes.titlelocation": "left", "axes.titlepad": 10,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.grid": False, "grid.color": GRID, "grid.linewidth": 0.8, "axes.axisbelow": True,
+    "legend.frameon": False, "lines.linewidth": 2,
 })
 
-PALETTE = {"blue": "#185FA5", "teal": "#0F6E56", "red": "#B0412B",
-           "amber": "#BA7517", "purple": "#534AB7", "grey": "#7A7A76"}
+
+EXACT = "%.6f"          # for tables that a later phase reads again: rounding twice would change the last digit
 
 
-# ------------------------------------------------------------------ folders
+def label(tag: str) -> str:
+    return C.TOURNAMENTS[tag]["label"]
+
+
+# ------------------------------------------------------------------ folders and logs
 def phase_dir(name: str) -> Path:
-    """Return outputs/<name>/ (created if needed)."""
     d = C.OUT_DIR / name
     d.mkdir(parents=True, exist_ok=True)
     return d
 
 
-def ensure_dirs() -> None:
-    for d in (C.RAW_DIR, C.PROC_DIR, C.OUT_DIR):
-        d.mkdir(parents=True, exist_ok=True)
-
-
-# ------------------------------------------------------------------ logging
 class Logger:
     """Prints to the terminal and writes the same lines to a txt file."""
 
-    def __init__(self, path: Path):
-        self.path = Path(path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.fh = open(self.path, "w", encoding="utf-8")
+    def __init__(self, path: Path, title: str):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.fh = open(path, "w", encoding="utf-8")
         self.t0 = time.time()
+        self("=" * 78 + f"\n{title}\n" + "=" * 78)
 
-    def __call__(self, *parts) -> None:
-        line = " ".join(str(p) for p in parts)
-        print(line, flush=True)
-        self.fh.write(line + "\n")
-        self.fh.flush()
+    def __call__(self, text="") -> None:
+        print(text, flush=True)
+        self.fh.write(str(text) + "\n")
 
-    def section(self, title: str) -> None:
-        self("")
-        self("=" * 78)
-        self(title)
-        self("=" * 78)
+    def table(self, df: pd.DataFrame, decimals: int = 3, index: bool = False) -> None:
+        self(df.to_string(index=index, float_format=lambda v: f"{v:.{decimals}f}"))
 
     def close(self) -> None:
-        self(f"\n[done in {time.time() - self.t0:.1f} s]")
+        print(f"[done in {time.time() - self.t0:.0f} s]", flush=True)
         self.fh.close()
 
 
-# ------------------------------------------------------------------ JSON I/O
+def text_table(df: pd.DataFrame, decimals: int = 3) -> str:
+    """A table for txt files: words to the left, numbers to the right."""
+    columns = []
+    for name in df.columns:
+        number = pd.api.types.is_numeric_dtype(df[name])
+        cells = [name, *(f"{v:.{decimals}f}" if isinstance(v, float) else str(v) for v in df[name])]
+        width = max(map(len, cells))
+        columns.append([c.rjust(width) if number else c.ljust(width) for c in cells])
+    return "\n".join("  ".join(row).rstrip() for row in zip(*columns))
+
+
+# ------------------------------------------------------------------ files
 def read_json_gz(path: Path):
     with gzip.open(path, "rt", encoding="utf-8") as f:
         return json.load(f)
@@ -85,162 +98,119 @@ def write_json_gz(obj, path: Path) -> None:
     tmp.replace(path)
 
 
-def load_pickle(name: str) -> pd.DataFrame:
+def save_table(df: pd.DataFrame, name: str) -> None:
+    C.PROC_DIR.mkdir(parents=True, exist_ok=True)
+    df.to_pickle(C.PROC_DIR / f"{name}.pkl")
+
+
+def load_table(name: str) -> pd.DataFrame:
     path = C.PROC_DIR / f"{name}.pkl"
     if not path.exists():
-        raise FileNotFoundError(
-            f"{path.name} not found. Run the earlier pipeline steps first "
-            f"(see README.md: python run_all.py).")
+        raise FileNotFoundError(f"{path.name} is missing. Run the earlier phases first: python run_all.py")
     return pd.read_pickle(path)
 
 
-def save_pickle(df: pd.DataFrame, name: str) -> Path:
+def save_values(values: dict, name: str) -> None:
     C.PROC_DIR.mkdir(parents=True, exist_ok=True)
-    path = C.PROC_DIR / f"{name}.pkl"
-    df.to_pickle(path)
-    return path
+    (C.PROC_DIR / f"{name}.json").write_text(json.dumps(values, indent=2), encoding="utf-8")
+
+
+def load_values(name: str) -> dict:
+    path = C.PROC_DIR / f"{name}.json"
+    if not path.exists():
+        raise FileNotFoundError(f"{path.name} is missing. Run the earlier phases first: python run_all.py")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 # ------------------------------------------------------------------ geometry
-def to_metres(xy):
-    """StatsBomb (120 x 80 yards) -> metres (105 x 68). Accepts [x, y] or array (n, 2)."""
-    arr = np.asarray(xy, dtype=float)
-    scale = np.array([C.PITCH_LENGTH / C.SB_LENGTH, C.PITCH_WIDTH / C.SB_WIDTH])
-    return arr * scale
+def to_metres(xy) -> np.ndarray:
+    """StatsBomb units (120 x 80) to metres (105 x 68)."""
+    return np.asarray(xy, float) * np.array([C.PITCH_LENGTH / C.SB_LENGTH, C.PITCH_WIDTH / C.SB_WIDTH])
 
 
-def xt_cell(x, y):
-    """Index (ix, iy) of the 16 x 12 xT grid for coordinates in metres."""
-    ix = np.clip((np.asarray(x) / C.PITCH_LENGTH * C.XT_BINS_X).astype(int), 0, C.XT_BINS_X - 1)
-    iy = np.clip((np.asarray(y) / C.PITCH_WIDTH * C.XT_BINS_Y).astype(int), 0, C.XT_BINS_Y - 1)
-    return ix, iy
+def zone(x, y) -> np.ndarray:
+    """own third / middle third / final third / box, for a team attacking to the right."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    third = np.where(x < C.PITCH_LENGTH / 3, "own third",
+                     np.where(x < C.PITCH_LENGTH * 2 / 3, "middle third", "final third"))
+    box = (x >= C.PITCH_LENGTH - C.BOX_DEPTH) & (np.abs(y - C.PITCH_WIDTH / 2) <= C.BOX_WIDTH / 2)
+    return np.where(box, "box", third)
 
 
-# ------------------------------------------------------------------ plotting
+# ------------------------------------------------------------------ figures
 def savefig(fig, path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
-    fig.savefig(path, bbox_inches="tight")
+    fig.savefig(path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
-def draw_pitch(ax=None, figsize=(9, 6)):
-    """Draw a 105 x 68 m pitch with mplsoccer if available, else plain lines."""
-    try:
-        from mplsoccer import Pitch
-        pitch = Pitch(pitch_type="custom", pitch_length=C.PITCH_LENGTH,
-                      pitch_width=C.PITCH_WIDTH, line_color="#555555", line_zorder=2)
-        if ax is None:
-            fig, ax = pitch.draw(figsize=figsize)
-        else:
-            fig = ax.figure
-            pitch.draw(ax=ax)
-        return fig, ax, pitch
-    except Exception:  # fallback without mplsoccer
-        if ax is None:
-            fig, ax = plt.subplots(figsize=figsize)
-        else:
-            fig = ax.figure
-        L, W = C.PITCH_LENGTH, C.PITCH_WIDTH
-        ax.plot([0, L, L, 0, 0], [0, 0, W, W, 0], color="#555555")
-        ax.plot([L / 2, L / 2], [0, W], color="#555555")
-        ax.set_xlim(-2, L + 2)
-        ax.set_ylim(-2, W + 2)
-        ax.set_aspect("equal")
-        ax.axis("off")
-        return fig, ax, None
+def draw_pitch(ax) -> None:
+    L, W = C.PITCH_LENGTH, C.PITCH_WIDTH
+    kw = dict(color="#9a9a9a", lw=1, zorder=2)
+    ax.plot([0, L, L, 0, 0], [0, 0, W, W, 0], **kw)
+    ax.plot([L / 2, L / 2], [0, W], **kw)
+    for side in (0, 1):
+        x0, x1 = (0, C.BOX_DEPTH) if side == 0 else (L - C.BOX_DEPTH, L)
+        lo, hi = W / 2 - C.BOX_WIDTH / 2, W / 2 + C.BOX_WIDTH / 2
+        ax.plot([x0, x1, x1, x0, x0], [lo, lo, hi, hi, lo], **kw)
+    a = np.linspace(0, 2 * np.pi, 80)
+    ax.plot(L / 2 + 9.15 * np.cos(a), W / 2 + 9.15 * np.sin(a), **kw)
+    ax.set_xlim(-1, L + 1)
+    ax.set_ylim(-1, W + 1)
+    ax.set_aspect("equal")
+    ax.axis("off")
 
 
-def pitch_heatmap(values, title: str, path: Path, cmap="Blues", fmt="{:.2f}",
-                  annotate=True, cbar_label=""):
-    """values: array (12, 16) = (y bins, x bins) on the xT grid."""
-    fig, ax, _ = draw_pitch(figsize=(10, 6.8))
-    extent = [0, C.PITCH_LENGTH, 0, C.PITCH_WIDTH]
-    im = ax.imshow(values, extent=extent, origin="lower", cmap=cmap, alpha=0.85,
-                   aspect="auto", zorder=1)
-    if annotate:
-        ny, nx = values.shape
-        for iy in range(ny):
-            for ix in range(nx):
-                v = values[iy, ix]
-                if np.isfinite(v):
-                    ax.text((ix + 0.5) * C.PITCH_LENGTH / nx, (iy + 0.5) * C.PITCH_WIDTH / ny,
-                            fmt.format(v), ha="center", va="center", fontsize=6.5, zorder=3)
-    cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02)
-    cb.set_label(cbar_label)
+def bar_chart(values: pd.Series, title: str, path: Path, xlabel: str = "", fmt: str = "{:,.0f}", color=BLUE) -> None:
+    """Horizontal bars, one value at the end of each bar."""
+    s = values.iloc[::-1]
+    fig, ax = plt.subplots(figsize=(8, 0.36 * len(s) + 1.3))
+    ax.barh(s.index.astype(str), s.values, height=0.62, color=color)
+    span = np.nanmax(np.abs(s.values)) or 1
+    for i, v in enumerate(s.values):
+        ax.text(max(v, 0) + 0.01 * span, i, fmt.format(v), va="center", fontsize=9, color=INK)
+    ax.set_xlim(min(0, np.nanmin(s.values) * 1.1), span * 1.14)
+    ax.set_xlabel(xlabel)
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
     ax.set_title(title)
     savefig(fig, path)
 
 
-def correlation_outputs(df: pd.DataFrame, cols, title: str, out_dir: Path, stem: str,
-                        method="pearson"):
-    """Save the correlation matrix (csv) and an annotated heatmap (png)."""
-    cols = [c for c in cols if c in df.columns]
-    data = df[cols].apply(pd.to_numeric, errors="coerce")
-    data = data.loc[:, data.std(skipna=True) > 0]   # drop constant columns
-    corr = data.corr(method=method)
-    corr.to_csv(out_dir / f"{stem}_correlation_matrix.csv", float_format="%.4f")
-
-    n = len(corr)
-    fig, ax = plt.subplots(figsize=(max(6, 0.75 * n + 2), max(5, 0.65 * n + 1.5)))
-    im = ax.imshow(corr.values, cmap="RdBu_r", vmin=-1, vmax=1)
-    ax.set_xticks(range(n))
-    ax.set_yticks(range(n))
-    ax.set_xticklabels(corr.columns, rotation=45, ha="right")
-    ax.set_yticklabels(corr.index)
-    for i in range(n):
-        for j in range(n):
-            v = corr.values[i, j]
-            if np.isfinite(v):
-                ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7,
-                        color="white" if abs(v) > 0.6 else "black")
-    fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02, label=f"{method.title()} r")
-    ax.set_title(title)
-    savefig(fig, out_dir / f"{stem}_correlation_heatmap.png")
-    return corr
-
-
-def bar_chart(series: pd.Series, title: str, path: Path, xlabel="", ylabel="Count",
-              color=None, horizontal=False, annotate=True, fmt="{:,.0f}"):
-    fig, ax = plt.subplots(figsize=(9, max(4, 0.35 * len(series) + 1.5)) if horizontal else (9, 5))
-    color = color or PALETTE["blue"]
-    if horizontal:
-        s = series[::-1]
-        if isinstance(color, (list, tuple)):
-            color = list(color)[::-1]
-        bars = ax.barh(s.index.astype(str), s.values, color=color)
-        ax.set_xlabel(ylabel)
-        ax.set_ylabel(xlabel)
-    else:
-        bars = ax.bar(series.index.astype(str), series.values, color=color)
-        ax.set_ylabel(ylabel)
-        ax.set_xlabel(xlabel)
-        plt.setp(ax.get_xticklabels(), rotation=35, ha="right")
-    if annotate:
-        for b in bars:
-            v = b.get_width() if horizontal else b.get_height()
-            if horizontal:
-                ax.text(v, b.get_y() + b.get_height() / 2, " " + fmt.format(v), va="center", fontsize=8)
-            else:
-                ax.text(b.get_x() + b.get_width() / 2, v, fmt.format(v), ha="center", va="bottom", fontsize=8)
-    ax.set_title(title)
-    savefig(fig, path)
-
-
-def hist(series, title: str, path: Path, xlabel: str, bins=40, color=None, vlines=None):
-    fig, ax = plt.subplots(figsize=(8, 4.8))
-    vals = pd.to_numeric(pd.Series(series), errors="coerce").dropna()
-    ax.hist(vals, bins=bins, color=color or PALETTE["blue"], alpha=0.85, edgecolor="white")
-    for v, lab in (vlines or []):
-        ax.axvline(v, color=PALETTE["red"], ls="--", lw=1.2)
-        ax.text(v, ax.get_ylim()[1] * 0.97, f" {lab}", color=PALETTE["red"], fontsize=8, va="top",
-                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
+def histogram(values, title: str, path: Path, xlabel: str, bins=40, line=None) -> None:
+    """One histogram; line = (position, text) draws a dashed reference line."""
+    fig, ax = plt.subplots(figsize=(7.5, 4))
+    ax.hist(pd.Series(values).dropna(), bins=bins, color=BLUE, edgecolor="white", linewidth=0.8)
+    ax.grid(axis="y")
+    if line:
+        ax.axvline(line[0], color=MUTED, ls=(0, (6, 4)), lw=1.5)
+        ax.text(line[0], ax.get_ylim()[1] * 0.96, f"  {line[1]}", va="top", fontsize=9.5)
     ax.set_xlabel(xlabel)
     ax.set_ylabel("Count")
     ax.set_title(title)
     savefig(fig, path)
 
 
-def write_text(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+def correlation_outputs(df: pd.DataFrame, title: str, out: Path, stem: str) -> pd.DataFrame:
+    """Correlation matrix (csv) and heatmap (png) of the columns of df."""
+    data = df.apply(pd.to_numeric, errors="coerce").astype(float)
+    data = data.loc[:, data.std() > 0]
+    corr = data.corr()
+    corr.to_csv(out / f"{stem}_correlation_matrix.csv", float_format="%.3f")
+    n = len(corr)
+    fig, ax = plt.subplots(figsize=(0.72 * n + 2.6, 0.58 * n + 2))
+    im = ax.imshow(corr.values, cmap=DIVERGING, vmin=-1, vmax=1)
+    ax.set_xticks(range(n), corr.columns, rotation=40, ha="right")
+    ax.set_yticks(range(n), corr.index)
+    for i in range(n):
+        for j in range(n):
+            v = corr.values[i, j]
+            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8,
+                    color="white" if abs(v) > 0.75 else INK)
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02, label="correlation")
+    ax.set_title(title)
+    savefig(fig, out / f"{stem}_correlation_heatmap.png")
+    return corr

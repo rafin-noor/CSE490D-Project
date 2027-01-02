@@ -1,0 +1,15 @@
+tournament,passes,number,completed_pct,expected_pct
+Euro 2024,all passes,36820,87.2,87.3
+Euro 2024,to the box,2016,38.6,41.0
+Euro 2024,high,3640,48.4,51.5
+Euro 2024,low,2948,63.4,65.1
+Euro 2024,on the ground,30232,94.1,93.8
+Euro 2024,under pressure,15080,79.4,79.9
+Euro 2024,free,21740,92.6,92.5
+World Cup 2022,all passes,43681,86.2,87.4
+World Cup 2022,to the box,2258,39.7,41.7
+World Cup 2022,high,4281,52.2,54.0
+World Cup 2022,low,3846,60.9,65.5
+World Cup 2022,on the ground,35554,93.0,93.8
+World Cup 2022,under pressure,17634,77.8,79.6
+World Cup 2022,free,26047,91.9,92.7

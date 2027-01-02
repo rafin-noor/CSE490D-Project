@@ -1,0 +1,58 @@
+HOW SAFE ARE THE VERDICTS? WORLD CUP 2022
+==============================================================================
+Every verdict was worked out again with one thing changed. A verdict is safe if the team stays on the
+same side (good or bad) in every test.
+
+OUTPUT 1, 11 tests
+  team       verdict        same_side  AVERAGE_in
+  England    PROBABLY GOOD  11 of 11
+  Spain      PROBABLY GOOD  9 of 11    more facts, one match less
+  Japan      PROBABLY BAD   9 of 11    no photos, one match less
+  Morocco    PROBABLY BAD   4 of 11    one receiver rule, no balls out, Euro 2020 model, machine learning, more facts, opponents, one match less
+  Australia  BAD            11 of 11
+  Iran       BAD            11 of 11
+  Wales      BAD            10 of 11   no photos
+
+  Teams that change sides: none.
+  AVERAGE teams that get a verdict in some tests, and in how many: good side: Argentina 2, Brazil 2,
+  France 2, Germany 2, Portugal 2, Croatia 1, Senegal 1; bad side: Tunisia 7, Costa Rica 1, Ghana 1.
+
+  What each test changes:
+    slower running     a lower running speed, the one that 1 in 10 long runs beats
+    faster running     a higher running speed, the one that 1 in 50 long runs beats
+    other values       speed, reaction times, spread and ball time measured in the other test
+                       tournament, not in Euro 2020
+    one receiver rule  the receiver of every pass is found in the same way (line of the kick),
+                       completed or not
+    no balls out       passes that went out of play are left out
+    Euro 2020 model    the pass model learns from the teams of Euro 2020, not from the other teams
+                       of this tournament
+    machine learning   machine learning instead of the formula
+    more facts         the model also knows how many passes came before in the attack, how the
+                       attack began, the score, and whether the pass is a cross, a cut-back or a
+                       through ball
+    opponents          corrected for how hard each opponent makes passing
+    no photos          no 360 photos at all: every open-play pass counts, also those outside the
+                       camera view
+    one match less     without any one match. Shown is the weakest verdict that comes out
+
+OUTPUT 2, 5 tests
+  team     verdict  same_side  AVERAGE_in
+  Croatia  GOOD     4 of 5     own shuffles only
+  Spain    BAD      4 of 5     one match less
+
+  Teams that change sides: none.
+  AVERAGE teams that get a verdict in some tests, and in how many: good side: Saudi Arabia 1, South
+  Korea 1; bad side: Belgium 1, Denmark 1, Ecuador 1, England 1, Morocco 1, Netherlands 1,
+  Senegal 1, Wales 1.
+
+  What each test changes:
+    other shuffles     other random numbers for the shuffled networks
+    plain count        every pass counts 1, not its completion chance
+    starting eleven    only passes between players of the starting eleven
+    own shuffles only  compared with its own shuffled networks, not with the other teams
+    one match less     without any one match. Shown is the weakest verdict that comes out
+
+OPPONENTS
+  How much an opponent changes the odds that a pass is completed: hardest Mexico -13%,
+  Argentina -10%, Morocco -10%; easiest Poland +12%, Belgium +11%, Costa Rica +10%.

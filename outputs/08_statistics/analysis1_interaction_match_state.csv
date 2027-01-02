@@ -1,9 +1,0 @@
-model,term,estimate,ci_low,ci_high,p_value,n_windows,method,metric
-pass efficiency | pressure_10:share_leading,pressure_10:share_leading,0.012746,0.003726,0.021766,0.005611,817,mixed effects,pass efficiency
-pass efficiency | pressure_10:share_trailing,pressure_10:share_trailing,0.011451,0.001540,0.021362,0.023541,817,mixed effects,pass efficiency
-xT over expected | pressure_10:share_leading,pressure_10:share_leading,-0.000114,-0.002923,0.002694,0.936542,817,OLS (match-clustered SE),xT over expected
-xT over expected | pressure_10:share_trailing,pressure_10:share_trailing,-0.001870,-0.005265,0.001524,0.280077,817,OLS (match-clustered SE),xT over expected
-decision value | pressure_10:share_leading,pressure_10:share_leading,-0.000245,-0.000770,0.000280,0.359782,817,mixed effects,decision value
-decision value | pressure_10:share_trailing,pressure_10:share_trailing,0.000181,-0.000386,0.000748,0.531809,817,mixed effects,decision value
-retained efficiency R_T (%) | pressure_10:share_leading,pressure_10:share_leading,0.551685,-0.954631,2.058001,0.472860,817,mixed effects,retained efficiency R_T (%)
-retained efficiency R_T (%) | pressure_10:share_trailing,pressure_10:share_trailing,-2.216620,-3.860159,-0.573082,0.008208,817,mixed effects,retained efficiency R_T (%)

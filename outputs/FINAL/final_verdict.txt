@@ -1,0 +1,106 @@
+FINAL VERDICT, EURO 2024
+==============================================================================
+Is a team's passing good or bad? Two outputs help to decide.
+  Output 1 decides GOOD or BAD. It is the score that goes together with results.
+  Output 2 is a warning: does the team depend on one player? It does not change the verdict.
+
+Each output is a score, actual / expected. 1.00 = like the other teams of the tournament,
+above is better, below is worse. Scores go up and down from match to match by luck, so:
+
+  GOOD / BAD                    luck alone would give such a score less than 1 time in 100
+  PROBABLY GOOD / PROBABLY BAD  less than 5 times in 100
+  AVERAGE                       luck alone could easily give such a score
+
+OUTPUT 1. PASSING UNDER PRESSURE = completed passes / expected completions
+  Expected: what the other teams would complete with the same passes under the same pressure.
+
+  All passes, each judged at its own level of pressure (this is the verdict, because luck moves it less):
+    GOOD:           Germany (1.028)
+    PROBABLY GOOD:  Spain (1.016)
+    AVERAGE:        20 teams
+    PROBABLY BAD:   Romania (0.964)
+    BAD:            Slovenia (0.947)
+
+  Only the passes made under pressure (an opponent within 3.0 m, 41% of all passes):
+    GOOD:           Germany (1.051)
+    PROBABLY GOOD:  none
+    AVERAGE:        22 teams
+    PROBABLY BAD:   Slovenia (0.925)
+    BAD:            none
+
+OUTPUT 2. NETWORK RESILIENCE = network left without the key player / network expected to be left
+  Expected: what the other teams would keep with the same number of passes per player.
+    GOOD:           Albania (1.051)
+    PROBABLY GOOD:  Switzerland (1.035)
+    AVERAGE:        21 teams
+    PROBABLY BAD:   England (0.974)
+    BAD:            none
+
+FINAL VERDICT
+==============================================================================
+team            output_1  output_2  final_verdict  warning
+Germany            1.028     1.026  GOOD
+Spain              1.016     1.012  PROBABLY GOOD
+Croatia            1.013     0.976  AVERAGE
+Switzerland        1.006     1.035  AVERAGE        can probably play without its key player
+Denmark            1.006     0.996  AVERAGE
+France             1.005     0.984  AVERAGE
+Georgia            1.003     1.022  AVERAGE
+England            1.003     0.974  AVERAGE        probably depends on its key player (most often Kyle Walker, 3 of 7 matches)
+Netherlands        1.001     1.009  AVERAGE
+Ukraine            1.001     0.989  AVERAGE
+Italy              1.000     0.998  AVERAGE
+Serbia             0.999     0.980  AVERAGE
+Turkey             0.996     1.010  AVERAGE
+Albania            0.995     1.051  AVERAGE        can play without its key player
+Poland             0.994     0.990  AVERAGE
+Portugal           0.993     0.977  AVERAGE
+Austria            0.993     1.004  AVERAGE
+Slovakia           0.991     1.019  AVERAGE
+Hungary            0.989     1.006  AVERAGE
+Scotland           0.985     0.967  AVERAGE
+Belgium            0.983     1.003  AVERAGE
+Czech Republic     0.978     0.990  AVERAGE
+Romania            0.964     0.996  PROBABLY BAD
+Slovenia           0.947     0.977  BAD
+
+Not every verdict is equally safe: see how_safe_are_the_verdicts.txt (phase 10 makes it).
+
+WHAT STANDS BEHIND THIS
+==============================================================================
+Passes under pressure succeed less often. Completed per 100 equally difficult passes, under pressure
+minus free:
+  Euro 2020: -5.9 (95% range -6.6 to -5.2)
+  Euro 2024: -5.8 (95% range -6.4 to -5.1)
+  World Cup 2022: -5.8 (95% range -6.4 to -5.2)
+Under pressure players also choose safer passes: 51% go forward, against 66% when free (Euro 2024).
+
+Why output 1 decides (56 teams of the two unseen tournaments, correlation with expected goals for minus against):
+  output 1             +0.50
+  output 2             -0.24
+  both, equal weight   +0.18
+  In 70% of matches with a winner, the team with the better output 1 scored more goals.
+Same teams in another tournament: output 1 repeats (average correlation 0.68), output 2 hardly does (0.18).
+
+VALUES MEASURED FROM EURO 2020, NONE TYPED IN
+  top running speed                 8.11 m/s  (95% range 7.88 to 8.33)
+  reaction time, passing team       0.96 s    (95% range 0.88 to 1.05)
+  reaction time, defending team     1.48 s    (95% range 1.39 to 1.58)
+  spread of arrival times           0.46 s    (95% range 0.44 to 0.48)
+  ball time for 20 m on the ground  1.49 s    (95% range 1.46 to 1.51)
+  pressure distance                 3.00 m    (95% range 1.92 to 4.08)
+Error of the pass model on Euro 2024 (Brier score, lower is better):
+  average completion rate          0.1119
+  positions, textbook values       0.0844
+  positions, measured values       0.0809
+  + pressure (the model we use)    0.0726
+  machine learning, everything     0.0721
+
+LIMITS
+  Photos show only the players in the camera view, and give no speeds.
+  The intended receiver is recorded for only 63 to 81% of the failed passes (76% in Euro 2024). For the others
+  he is the team-mate closest to the line of the kick.
+  A verdict is about one tournament. Teams play only 3 to 7 matches and meet different opponents.
+  With 24 teams, one PROBABLY verdict per output can still be luck.
+  Output 2 hardly repeats from one tournament to the next, so it describes this tournament only.
+  Shuffled networks ignore positions on the pitch.

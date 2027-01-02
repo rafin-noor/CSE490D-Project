@@ -1,0 +1,21 @@
+match_id,minute,team,player,recipient,x,y,end_x,end_y,receiver_x,receiver_y,receiver_from,to_receiver,height,space,pressured,completed,p_positions,expected,choice
+3930183,30,Slovakia,Peter Pekarík,David Strelec,93.188,61.625,95.638,37.825,97.910,32.469,completed pass,29.536,Low Pass,5.242,0,1,0.481,0.130,-0.007
+3941017,64,Slovakia,Dávid Hancko,Róbert Boženík,83.825,7.055,92.925,31.450,92.019,33.499,completed pass,27.685,Low Pass,3.500,0,1,0.558,0.135,0.003
+3941020,60,Portugal,Rafael Leão,Cristiano Ronaldo,98.350,6.375,90.038,32.215,92.516,34.632,completed pass,28.852,Low Pass,1.419,1,1,0.640,0.145,0.004
+3938639,92,Georgia,Kvara,Budu Zivzivadze,102.375,10.540,100.450,27.625,98.076,26.987,completed pass,16.999,Low Pass,1.379,1,1,0.675,0.146,-0.009
+3930168,14,Hungary,Bendegúz Bolla,Roland Sallai,96.775,62.050,90.212,30.515,93.112,35.877,completed pass,26.428,Low Pass,4.254,0,1,0.571,0.153,-0.001
+3930168,57,Hungary,Bendegúz Bolla,Barnabás Varga,91.175,64.345,102.025,43.180,93.685,38.808,completed pass,25.660,High Pass,0.944,1,1,0.377,0.164,0.008
+3938643,37,France,Dayotchanculle Upamecano,William Saliba,94.500,41.480,93.888,33.150,94.372,30.800,completed pass,10.681,Low Pass,0.948,1,1,0.741,0.165,-0.049
+3930184,79,Czech Republic,Tomáš Chorý,Jan Kuchta,103.250,48.450,96.688,41.395,99.332,35.276,completed pass,13.744,Low Pass,2.822,1,1,0.677,0.168,0.014
+3930174,4,Turkey,Yunus Akgün,Kerem Aktürkoglu,96.163,51.595,94.325,37.740,90.524,34.614,completed pass,17.892,Low Pass,1.024,1,1,0.762,0.173,-0.014
+3930162,38,Denmark,Alexander Bah,Christian Eriksen,80.325,64.515,98.875,56.100,91.516,43.284,completed pass,24.001,Low Pass,3.303,0,1,0.667,0.174,-0.011
+3938641,16,Austria,Christoph Baumgartner,Marcel Sabitzer,84.087,60.605,92.312,32.640,90.911,31.394,completed pass,29.997,Low Pass,4.561,0,1,0.639,0.176,-0.009
+3930182,28,Serbia,Andrija Živković,Aleksandar Mitrović,97.562,1.870,96.600,34.085,96.127,31.251,completed pass,29.416,High Pass,0.900,1,1,0.405,0.178,0.010
+3930178,56,Italy,Matteo Darmian,Giacomo Raspadori,85.575,15.640,89.513,26.690,96.572,24.742,completed pass,14.275,Low Pass,2.919,1,1,0.685,0.180,-0.007
+3930162,51,Slovenia,Petar Stojanović,Jaka Bijol,96.775,48.195,99.750,31.705,97.701,35.730,completed pass,12.500,Low Pass,1.279,1,1,0.757,0.181,-0.000
+3942752,38,France,Ousmane Dembélé,Jules Koundé,89.950,65.705,78.050,61.200,91.548,36.722,completed pass,29.027,Ground Pass,0.691,1,1,0.633,0.193,0.016
+3930160,53,Spain,Lamine Yamal,Álvaro Morata,102.288,17.850,102.725,29.325,100.535,26.780,completed pass,9.100,Low Pass,1.212,1,1,0.785,0.193,-0.014
+3930169,80,Scotland,Andrew Robertson,Scott McTominay,91.350,9.605,95.725,36.975,95.005,36.226,completed pass,26.871,High Pass,3.202,0,1,0.429,0.194,0.010
+3930162,78,Slovenia,Erik Janža,Andraž Šporar,101.413,19.210,98.438,34.765,99.439,34.203,completed pass,15.122,Low Pass,2.195,1,1,0.758,0.194,0.023
+3930163,76,England,Jarrod Bowen,Harry Kane,99.575,56.270,100.450,30.770,95.576,29.090,completed pass,27.473,High Pass,1.772,1,1,0.435,0.194,0.008
+3938643,10,France,Ousmane Dembélé,Theo Hernández,101.675,48.875,98.525,23.120,96.754,35.761,completed pass,14.007,Low Pass,2.984,1,1,0.745,0.195,0.005

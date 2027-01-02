@@ -1,0 +1,16 @@
+passes,part,coefficient,low_95,high_95
+Ground Pass,constant,-0.861,-1.081,-0.642
+Ground Pass,positions,0.715,0.661,0.769
+Ground Pass,to the box,-1.107,-1.337,-0.876
+Ground Pass,to the final third,-0.297,-0.430,-0.164
+Ground Pass,each metre of space for the passer,0.342,0.307,0.378
+Low Pass,constant,-1.042,-1.323,-0.761
+Low Pass,positions,0.520,0.448,0.593
+Low Pass,to the box,-1.099,-1.341,-0.857
+Low Pass,to the final third,-0.232,-0.430,-0.034
+Low Pass,each metre of space for the passer,0.117,0.073,0.161
+High Pass,constant,-0.857,-1.060,-0.654
+High Pass,positions,0.527,0.456,0.599
+High Pass,to the box,-0.271,-0.464,-0.078
+High Pass,to the final third,-0.258,-0.434,-0.082
+High Pass,each metre of space for the passer,0.036,-0.002,0.073

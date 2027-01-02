@@ -1,0 +1,75 @@
+FINAL VERDICT, WORLD CUP 2022
+==============================================================================
+Is a team's passing good or bad? Two outputs help to decide.
+  Output 1 decides GOOD or BAD. It is the score that goes together with results.
+  Output 2 is a warning: does the team depend on one player? It does not change the verdict.
+
+Each output is a score, actual / expected. 1.00 = like the other teams of the tournament,
+above is better, below is worse. Scores go up and down from match to match by luck, so:
+
+  GOOD / BAD                    luck alone would give such a score less than 1 time in 100
+  PROBABLY GOOD / PROBABLY BAD  less than 5 times in 100
+  AVERAGE                       luck alone could easily give such a score
+
+OUTPUT 1. PASSING UNDER PRESSURE = completed passes / expected completions
+  Expected: what the other teams would complete with the same passes under the same pressure.
+
+  All passes, each judged at its own level of pressure (this is the verdict, because luck moves it less):
+    GOOD:           none
+    PROBABLY GOOD:  England (1.020), Spain (1.015)
+    AVERAGE:        25 teams
+    PROBABLY BAD:   Japan (0.974), Morocco (0.981)
+    BAD:            Iran (0.939), Australia (0.956), Wales (0.956)
+
+  Only the passes made under pressure (an opponent within 3.0 m, 40% of all passes):
+    GOOD:           none
+    PROBABLY GOOD:  England (1.041), France (1.038)
+    AVERAGE:        28 teams
+    PROBABLY BAD:   Australia (0.919), Wales (0.937)
+    BAD:            none
+
+OUTPUT 2. NETWORK RESILIENCE = network left without the key player / network expected to be left
+  Expected: what the other teams would keep with the same number of passes per player.
+    GOOD:           Croatia (1.044)
+    PROBABLY GOOD:  none
+    AVERAGE:        30 teams
+    PROBABLY BAD:   none
+    BAD:            Spain (0.945)
+
+FINAL VERDICT
+==============================================================================
+team           output_1  output_2  final_verdict  warning
+England           1.020     0.971  PROBABLY GOOD
+Spain             1.015     0.945  PROBABLY GOOD  depends on its key player (most often Rodri, 2 of 4 matches)
+Senegal           1.021     0.974  AVERAGE
+Germany           1.020     0.993  AVERAGE
+Canada            1.016     1.012  AVERAGE
+Brazil            1.015     1.002  AVERAGE
+France            1.013     1.003  AVERAGE
+Argentina         1.011     1.018  AVERAGE
+Denmark           1.011     0.968  AVERAGE
+Croatia           1.011     1.044  AVERAGE        can play without its key player
+South Korea       1.011     1.039  AVERAGE
+Portugal          1.011     1.009  AVERAGE
+United States     1.001     0.989  AVERAGE
+Poland            1.000     0.986  AVERAGE
+Ecuador           0.998     0.970  AVERAGE
+Cameroon          0.996     1.008  AVERAGE
+Belgium           0.996     0.965  AVERAGE
+Switzerland       0.995     1.010  AVERAGE
+Netherlands       0.993     0.981  AVERAGE
+Saudi Arabia      0.986     1.034  AVERAGE
+Ghana             0.986     1.013  AVERAGE
+Mexico            0.985     0.993  AVERAGE
+Qatar             0.985     1.002  AVERAGE
+Serbia            0.982     1.017  AVERAGE
+Costa Rica        0.976     1.040  AVERAGE
+Uruguay           0.976     1.030  AVERAGE
+Tunisia           0.969     0.984  AVERAGE
+Morocco           0.981     0.983  PROBABLY BAD
+Japan             0.974     1.029  PROBABLY BAD
+Wales             0.956     0.966  BAD
+Australia         0.956     0.993  BAD
+Iran              0.939     1.012  BAD
+
+Not every verdict is equally safe: see how_safe_are_the_verdicts.txt (phase 10 makes it).

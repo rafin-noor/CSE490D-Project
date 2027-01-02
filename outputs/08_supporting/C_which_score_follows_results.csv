@@ -1,0 +1,4 @@
+score,teams,correlation_xg_difference,p_xg_difference,correlation_goal_difference,p_goal_difference
+output 1,56,0.502257,0.000080,0.433664,0.000841
+output 2,56,-0.241751,0.072650,-0.096917,0.477347
+"both, equal weight",56,0.176807,0.192385,0.243994,0.069955

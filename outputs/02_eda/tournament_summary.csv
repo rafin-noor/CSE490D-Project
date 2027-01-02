@@ -1,0 +1,4 @@
+tournament,matches,events,passes,passes_kept,completed_pct,median_length_m,median_travel_time_s,median_nearest_opponent_m
+Euro 2020,51,192572,54819,34730,87.10,12.69,1.20,3.68
+Euro 2024,51,187864,53888,36820,87.16,12.48,1.19,3.57
+World Cup 2022,64,234531,68515,43681,86.17,12.81,1.20,3.65

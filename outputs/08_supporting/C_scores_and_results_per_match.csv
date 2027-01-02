@@ -1,0 +1,7 @@
+score,compared_with,matches,correlation,p_value,better_score_had_more_pct
+output 1,expected goals (xG),115,0.517419,0.000000,70.434783
+output 1,goals,115,0.412801,0.000005,69.879518
+output 1,net expected threat (xT),115,0.609669,0.000000,79.130435
+output 2,expected goals (xG),115,-0.024015,0.798916,47.826087
+output 2,goals,115,0.008342,0.929491,46.987952
+output 2,net expected threat (xT),115,0.012889,0.891255,47.826087

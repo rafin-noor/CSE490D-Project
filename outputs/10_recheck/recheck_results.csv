@@ -1,0 +1,25 @@
+check,result,detail
+"Every match has its events, its 360 photos and its line-ups",PASS,"Euro 2020: 51 matches, Euro 2024: 51 matches, World Cup 2022: 64 matches"
+The passer in the photo stands where the event says he does,PASS,"99.96% of 149,832 photos agree within 1 m"
+No pass in use has a missing value,PASS,"115,231 passes, 0 with a gap"
+The receiver we pick in the photo can be the man who gets the ball,PASS,"in 96.4% of 98,499 completed passes he can run to the ball in time (at most 8.1 m/s)"
+"No speed, reaction time, spread or pressure distance is typed into the code",PASS,nothing found in any file
+Ball travel time = time between the kick photo and the arrival photo,PASS,"the same within 0.05 s for 99.7% of 30,229 completed passes"
+The running speed follows the data,PASS,"8.11 m/s. If every run had taken twice as long, it would be 4.05 m/s"
+The method finds reaction times that we know,PASS,"made-up results with 0.60, 1.10, 0.35 s gave back 0.59, 1.10, 0.35 s"
+No other starting point gives a better fit,PASS,"4 of 6 other starts end at the same values, 2 at a worse fit, 0 at a better one"
+Another program fits the same model without the team that is judged,PASS,"Scotland: fitted on the 36,007 passes of the other teams, largest difference to statsmodels 7e-16"
+All 56 teams counted again by hand from the raw files,PASS,"80,501 passes. Other number of passes or completions: no team. Expected completions differ by at most 0.000000"
+"Equal teams rarely get a verdict in output 1, all passes",PASS,"matches mixed between teams, 16,800 made-up teams: 0.9% GOOD or BAD (should be about 1), 5.1% any verdict (should be about 5)"
+"Equal teams rarely get a verdict in output 1, only under pressure",PASS,"matches mixed between teams, 16,800 made-up teams: 0.9% GOOD or BAD (should be about 1), 4.7% any verdict (should be about 5)"
+Passes that output 1 never uses tell the same about the teams,PASS,"no photo or outside the camera view, judged from event data only. Correlation with output 1: Euro 2024 +0.57 (12,261 passes), World Cup 2022 +0.54 (18,004 passes)"
+Playing at home does not explain the verdict of Germany,PASS,"9 teams of Euro 2020 played at home and abroad. At home they completed +0.2 passes per 100 (95% range -0.9 to +1.2).
+       If Germany gets the same help, it is still GOOD (1.026 instead of 1.028). At the upper end of the range: AVERAGE (1.014)"
+All 230 passing networks built again by hand from the raw files,PASS,"0 other key players, the share that is left differs by at most 0.000000 points"
+Shuffled networks keep the number of passes every player makes and receives,PASS,"25 networks, 100 shuffles each, and nobody passes to himself"
+Equal teams rarely get a verdict in output 2,PASS,"matches mixed between teams, 8,400 made-up teams: 0.7% GOOD or BAD (should be about 1), 4.2% any verdict (should be about 5)"
+"Pressure makes passes fail more often, also if every receiver is found in the same way",PASS,"completed per 100 equally difficult passes, pressured minus free: Euro 2020 -5.5 (as used -5.9), Euro 2024 -5.8 (as used -5.8), World Cup 2022 -5.5 (as used -5.8)"
+"Output 1 follows results and output 2 does not, so output 1 decides",PASS,"correlation with the expected-goals difference of 56 teams: output 1 +0.50, output 2 -0.24"
+The final table shows the same scores and verdicts as both outputs,PASS,0 differences
+Euro 2024: no test moves a team from the good side to the bad side or back,PASS,11 tests of output 1 and 5 of output 2. Teams that change sides: none
+World Cup 2022: no test moves a team from the good side to the bad side or back,PASS,11 tests of output 1 and 5 of output 2. Teams that change sides: none

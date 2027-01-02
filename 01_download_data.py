@@ -1,118 +1,87 @@
 """
-PHASE 1 - Download and cache the StatsBomb open data.
+PHASE 1 - Download the StatsBomb open data (only files that are missing).
 
-For Euro 2020 (fitting) and Euro 2024 (analysis) this script downloads
-  * the match list           data/matches/55/<season>.json
-  * events for every match    data/events/<match_id>.json
-  * lineups for every match   data/lineups/<match_id>.json
-  * 360 freeze frames         data/three-sixty/<match_id>.json
-and stores them as gzip JSON in data/raw/<tournament>/.
+For each tournament: the match list, and for every match its events, its 360 photos and its
+line-ups (for the names players are known by).
+Files are stored as gzip JSON in data/raw/<tournament>/. If the connection drops, run it
+again: it continues where it stopped.
 
-It only downloads files that are missing, so it is safe to re-run after a
-network failure (it continues where it stopped). About 1 GB of raw JSON is
-fetched once (about 200 MB on disk after gzip).
-
-Outputs: outputs/01_download/download_log.txt, file_inventory.csv,
-         file_sizes_by_tournament.png
+Results: outputs/01_download/
 """
 from __future__ import annotations
 
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 import requests
 
 import config as C
-from src.utils import Logger, PALETTE, ensure_dirs, phase_dir, read_json_gz, savefig, write_json_gz
-
-import matplotlib.pyplot as plt
+from src.utils import Logger, bar_chart, label, phase_dir, read_json_gz, write_json_gz
 
 OUT = phase_dir("01_download")
+KINDS = ["events", "three-sixty", "lineups"]
 
 
-def fetch_json(url: str):
-    """GET a JSON file with retries. Returns (data, error_message)."""
-    last = ""
+def fetch(url: str):
     for attempt in range(C.DOWNLOAD_RETRIES):
         try:
             r = requests.get(url, timeout=60)
             if r.status_code == 404:
-                return None, "404 not found"
+                return None
             r.raise_for_status()
-            return r.json(), ""
-        except Exception as exc:  # network hiccup -> wait and retry
-            last = str(exc)
+            return r.json()
+        except (requests.RequestException, ValueError):
             time.sleep(2 * (attempt + 1))
-    return None, last
+    return None
 
 
-def download_one(kind: str, tag: str, match_id: int):
+def get_file(job) -> dict:
+    tag, kind, match_id = job
     path = C.RAW_DIR / tag / kind / f"{match_id}.json.gz"
-    if path.exists() and path.stat().st_size > 0:
-        return kind, match_id, "cached", path.stat().st_size
-    data, err = fetch_json(f"{C.STATSBOMB_RAW}/{kind}/{match_id}.json")
-    if data is None:
-        return kind, match_id, f"missing ({err})", 0
-    write_json_gz(data, path)
-    return kind, match_id, "downloaded", path.stat().st_size
+    status = "already here"
+    if not (path.exists() and path.stat().st_size > 0):
+        data = fetch(f"{C.STATSBOMB_RAW}/{kind}/{match_id}.json")
+        status = "missing" if data is None else "downloaded"
+        if data is not None:
+            write_json_gz(data, path)
+    return {"tournament": label(tag), "kind": kind, "match_id": match_id, "status": status,
+            "megabytes": path.stat().st_size / 1e6 if path.exists() else 0.0}
 
 
 def main():
-    ensure_dirs()
-    log = Logger(OUT / "download_log.txt")
-    log.section("PHASE 1 - DOWNLOAD STATSBOMB OPEN DATA")
+    log = Logger(OUT / "download_log.txt", "PHASE 1 - DOWNLOAD STATSBOMB OPEN DATA")
     rows = []
     for tag, info in C.TOURNAMENTS.items():
-        comp, season = info["competition_id"], info["season_id"]
-        mpath = C.RAW_DIR / tag / "matches.json.gz"
-        if not mpath.exists():
-            data, err = fetch_json(f"{C.STATSBOMB_RAW}/matches/{comp}/{season}.json")
+        path = C.RAW_DIR / tag / "matches.json.gz"
+        if not path.exists():
+            data = fetch(f"{C.STATSBOMB_RAW}/matches/{info['competition_id']}/{info['season_id']}.json")
             if data is None:
-                log(f"ERROR: could not download the match list for {tag}: {err}")
-                sys.exit(1)
-            write_json_gz(data, mpath)
-        matches = read_json_gz(mpath)
-        ids = sorted(m["match_id"] for m in matches)
-        log(f"{tag}: competition {comp}, season {season} -> {len(ids)} matches ({info['role']})")
+                sys.exit(f"Could not download the match list of {info['label']}. Check your connection and run again.")
+            write_json_gz(data, path)
+        ids = sorted(m["match_id"] for m in read_json_gz(path))
+        log(f"{info['label']}: {len(ids)} matches")
+        jobs = [(tag, kind, i) for i in ids for kind in KINDS]
+        with ThreadPoolExecutor(C.DOWNLOAD_WORKERS) as pool:
+            for n, row in enumerate(pool.map(get_file, jobs), 1):
+                rows.append(row)
+                if n % 50 == 0 or n == len(jobs):
+                    log(f"   {n} of {len(jobs)} files ready")
 
-        jobs = [(k, tag, mid) for mid in ids for k in ("events", "lineups", "three-sixty")]
-        done = 0
-        with ThreadPoolExecutor(max_workers=C.DOWNLOAD_WORKERS) as pool:
-            futures = [pool.submit(download_one, *j) for j in jobs]
-            for fut in as_completed(futures):
-                kind, mid, status, size = fut.result()
-                rows.append({"tournament": tag, "kind": kind, "match_id": mid,
-                             "status": status, "bytes_gz": size})
-                done += 1
-                if done % 30 == 0 or done == len(jobs):
-                    log(f"  {tag}: {done}/{len(jobs)} files ready")
-
-    inv = pd.DataFrame(rows).sort_values(["tournament", "kind", "match_id"])
-    inv.to_csv(OUT / "file_inventory.csv", index=False)
-
-    log.section("SUMMARY")
-    summary = inv.assign(ok=~inv.status.str.startswith("missing")).groupby(
-        ["tournament", "kind"]).agg(files=("match_id", "size"), available=("ok", "sum"),
-                                    mb_on_disk=("bytes_gz", lambda s: s.sum() / 1e6))
-    log(summary.round(1).to_string())
-    missing = inv[inv.status.str.startswith("missing")]
-    if len(missing):
-        log(f"\n{len(missing)} files are missing (listed in file_inventory.csv). "
-            f"Matches without 360 data are handled later and reported as exclusions.")
-    summary.round(2).to_csv(OUT / "download_summary.csv")
-
-    # Figure: disk size per tournament and file type
-    pivot = summary["mb_on_disk"].unstack()
-    fig, ax = plt.subplots(figsize=(7, 4.5))
-    pivot.plot.bar(ax=ax, color=[PALETTE["blue"], PALETTE["grey"], PALETTE["teal"]])
-    ax.set_ylabel("MB on disk (gzip)")
-    ax.set_xlabel("")
-    ax.set_title("Downloaded StatsBomb files by tournament and type")
-    plt.setp(ax.get_xticklabels(), rotation=0)
-    savefig(fig, OUT / "file_sizes_by_tournament.png")
+    files = pd.DataFrame(rows)
+    files.to_csv(OUT / "file_list.csv", index=False, float_format="%.3f")
+    summary = files.groupby(["tournament", "kind"], sort=False).agg(
+        files=("match_id", "size"), missing=("status", lambda s: int(s.eq("missing").sum())),
+        megabytes=("megabytes", "sum")).reset_index()
+    summary.to_csv(OUT / "download_summary.csv", index=False, float_format="%.1f")
+    log("")
+    log.table(summary, 1)
+    s = summary.set_index(summary.tournament + ", " + summary.kind.replace({"three-sixty": "360 photos", "lineups": "line-ups"})).megabytes
+    bar_chart(s, "Downloaded files", OUT / "file_sizes.png", "megabytes on disk", "{:.0f}")
     log.close()
+    if summary.missing.sum():
+        sys.exit("Some files are missing. Run `python run_all.py` again to fetch them.")
 
 
 if __name__ == "__main__":

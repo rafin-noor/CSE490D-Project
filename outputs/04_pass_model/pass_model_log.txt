@@ -1,27 +1,71 @@
-
 ==============================================================================
-PHASE 4 - FIT PASS-PROBABILITY MODEL ON EURO2020
+PHASE 4 - FINISH THE PASS MODEL AND TEST IT
 ==============================================================================
-Check: proposal Figure 2 worked example gives p = 0.742 (proposal: 0.74)
-Assessable open-play passes used for fitting: 34,355 (completion rate 0.881)
-Coarse grid: 99 parameter pairs in 27.3 s -> best sigma = 0.550, lambda = 30.000 (NLL/pass 0.3757)
-Fine grid: 49 parameter pairs in 4.6 s -> best sigma = 0.533, lambda = 30.000 (NLL/pass 0.3758)
-Note: λ reached the top of the grid. The likelihood is almost flat for λ ≥ 4.3 (NLL/pass varies by only 0.0056), so λ is weakly identified: once the first player arrives, control is decided quickly.
 
-Raw model is off by 14.7 points on average (Lecture 10 reports the same kind of gap).
-Logistic recalibration fitted on Euro 2020: a = 1.661 (SE 0.021), b = 0.690 (SE 0.011). p* = 1/(1+exp(-(a + b·logit(p))))
+LOGISTIC REGRESSION FITTED ON EURO 2020 (negative = completed less often), 95% range in csv
+                              part  Ground Pass  Low Pass  High Pass
+                          constant        -0.86     -1.04      -0.86
+                         positions         0.71      0.52       0.53
+                        to the box        -1.11     -1.10      -0.27
+                to the final third        -0.30     -0.23      -0.26
+each metre of space for the passer         0.34      0.12       0.04
+   Positions = log-odds of step 1. Space: one more metre between the passer and the nearest opponent multiplies the odds of a
+   completed pass by 1.41 (ground pass), 1.12 (low pass), 1.04 (high pass).
 
-Calibration on Euro 2020 (all assessable passes):
-                            fitted raw (σ=0.53, λ=30.00)  fitted + recalibration (used)  Spearman et al. (σ=0.45, λ=4.30)
-n_passes                                      34355.0000                     34355.0000                        34355.0000
-mean_predicted_p                                  0.7332                         0.8805                            0.7288
-actual_completion_rate                            0.8805                         0.8805                            0.8805
-calibration_gap_points                           14.7380                         0.0000                           15.1726
-brier_score                                       0.1128                         0.0740                            0.1132
-accuracy_at_0.5                                   0.8420                         0.8968                            0.8417
-log_loss_per_pass                                 0.3758                         0.2427                            0.3781
-mean_p_completed                                  0.7945                         0.9171                            0.7893
-mean_p_incomplete                                 0.2807                         0.6112                            0.2826
-expected_calibration_error                        0.1474                         0.0271                            0.1517
+TEST ON TOURNAMENTS THE MODEL HAS NEVER SEEN (Brier score: lower is better)
+                         model  Euro 2024  World Cup 2022
+       average completion rate     0.1119          0.1193
+    positions, textbook values     0.0844          0.0928
+    positions, measured values     0.0809          0.0903
+                   + pass type     0.0741          0.0835
+ + pressure (the model we use)     0.0726          0.0818
+machine learning, no opponents     0.0769          0.0870
+  machine learning, everything     0.0721          0.0812
+   The formula comes close to machine learning with the same information, and can be explained.
+   Opponents' positions help: without them even machine learning predicts worse.
 
-[done in 49.2 s]
+EXPECTED AND REAL COMPLETION BY TYPE OF PASS (%). Expected = by the model fitted on Euro 2020
+    tournament         passes  number  completed_pct  expected_pct
+     Euro 2024     all passes   36820           87.2          87.3
+     Euro 2024     to the box    2016           38.6          41.0
+     Euro 2024           high    3640           48.4          51.5
+     Euro 2024            low    2948           63.4          65.1
+     Euro 2024  on the ground   30232           94.1          93.8
+     Euro 2024 under pressure   15080           79.4          79.9
+     Euro 2024           free   21740           92.6          92.5
+World Cup 2022     all passes   43681           86.2          87.4
+World Cup 2022     to the box    2258           39.7          41.7
+World Cup 2022           high    4281           52.2          54.0
+World Cup 2022            low    3846           60.9          65.5
+World Cup 2022  on the ground   35554           93.0          93.8
+World Cup 2022 under pressure   17634           77.8          79.6
+World Cup 2022           free   26047           91.9          92.7
+
+CHECK 1. Does the control rate (lambda) matter? Who got the ball, 3,000 Euro 2020 passes, fitted again for each rate
+ control_rate_per_s  log_loss
+            0.50000   0.30577
+            1.00000   0.27461
+            2.00000   0.24864
+            4.00000   0.23735
+            8.00000   0.23395
+           16.00000   0.23293
+           32.00000   0.23257
+          128.00000   0.23237
+                inf   0.23231
+   The error only falls as the rate grows, so the ball is controlled at once and lambda is not needed.
+
+CHECK 2. Does each player's own velocity help to say who gets the ball? (two photos, 1.2 s apart, found for 82% of passes)
+ trust_in_own_velocity  brier_Euro 2020  brier_Euro 2024  brier_World Cup 2022
+                0.0000           0.0713           0.0638                0.0723
+                0.1000           0.0714           0.0638                0.0723
+                0.2500           0.0727           0.0650                0.0734
+                0.5000           0.0770           0.0698                0.0782
+                1.0000           0.0885           0.0852                0.0939
+   0 = ignore it, 1 = trust it fully. Trusting it makes the predictions worse, so one measured
+   running speed is used for everybody. Two photos are too far apart and not exact enough.
+
+CHECK 3. Do opponents on the way of the ball matter, on top of those near the receiver?
+    tournament  brier_without_the_way  brier_with_the_way
+     Euro 2024                 0.0726              0.0723
+World Cup 2022                 0.0818              0.0814
+   The gain is very small, so the simpler model is used.

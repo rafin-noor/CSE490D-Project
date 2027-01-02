@@ -1,0 +1,7 @@
+,players,passes,left_pct,shuffled_pct,left_average_player_pct,score
+players,1.000,0.105,0.184,0.125,0.950,0.115
+passes,0.105,1.000,-0.257,-0.235,0.138,-0.039
+left_pct,0.184,-0.257,1.000,0.875,0.348,0.196
+shuffled_pct,0.125,-0.235,0.875,1.000,0.233,-0.302
+left_average_player_pct,0.950,0.138,0.348,0.233,1.000,0.220
+score,0.115,-0.039,0.196,-0.302,0.220,1.000

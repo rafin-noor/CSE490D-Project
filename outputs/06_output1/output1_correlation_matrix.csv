@@ -1,0 +1,7 @@
+,passes,pressured_pct,score,pressured_score,expected_pct,completed_pct
+passes,1.000,-0.623,0.566,0.520,0.641,0.661
+pressured_pct,-0.623,1.000,-0.530,-0.458,-0.813,-0.769
+score,0.566,-0.530,1.000,0.922,0.732,0.870
+pressured_score,0.520,-0.458,0.922,1.000,0.584,0.738
+expected_pct,0.641,-0.813,0.732,0.584,1.000,0.973
+completed_pct,0.661,-0.769,0.870,0.738,0.973,1.000
