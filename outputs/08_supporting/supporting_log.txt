@@ -13,9 +13,9 @@ World Cup 2022   43681      17634                     77.8                91.9  
 B. DO PLAYERS CHOOSE DIFFERENT PASSES UNDER PRESSURE?  Yes: safer and less valuable ones.
    Change in expected threat (xT) per 100 passes from the same place on the pitch:
     tournament  choice_per_100_passes  choice_per_100_passes_low  choice_per_100_passes_high
-     Euro 2020                  -0.13                      -0.14                       -0.11
+     Euro 2020                  -0.12                      -0.14                       -0.11
      Euro 2024                  -0.12                      -0.14                       -0.11
-World Cup 2022                  -0.12                      -0.14                       -0.11
+World Cup 2022                  -0.12                      -0.13                       -0.11
    Passes meant for a team-mate closer to the opponents' goal line (%):
     tournament  forward_pressured_pct  forward_free_pct
      Euro 2020                   51.0              66.9
@@ -26,33 +26,33 @@ C. DO GOOD SCORES GO TOGETHER WITH BETTER RESULTS?
 
    Within a match, one team against the other (115 matches of the two unseen tournaments):
    score            compared_with  matches  correlation  p_value  better_score_had_more_pct
-output 1      expected goals (xG)      115        0.517    0.000                     70.435
-output 1                    goals      115        0.413    0.000                     69.880
-output 1 net expected threat (xT)      115        0.610    0.000                     79.130
-output 2      expected goals (xG)      115       -0.024    0.799                     47.826
-output 2                    goals      115        0.008    0.929                     46.988
-output 2 net expected threat (xT)      115        0.013    0.891                     47.826
+output 1      expected goals (xG)      115        0.529    0.000                     70.435
+output 1                    goals      115        0.420    0.000                     69.880
+output 1 net expected threat (xT)      115        0.624    0.000                     79.130
+output 2      expected goals (xG)      115       -0.026    0.785                     48.696
+output 2                    goals      115        0.008    0.932                     48.193
+output 2 net expected threat (xT)      115        0.012    0.895                     48.696
 
    Over a whole tournament (56 teams), score against the average difference per match:
              score  teams  correlation_xg_difference  p_xg_difference  correlation_goal_difference  p_goal_difference
-          output 1     56                      0.502            0.000                        0.434              0.001
-          output 2     56                     -0.242            0.073                       -0.097              0.477
-both, equal weight     56                      0.177            0.192                        0.244              0.070
+          output 1     56                      0.519            0.000                        0.436              0.001
+          output 2     56                     -0.245            0.069                       -0.096              0.480
+both, equal weight     56                      0.187            0.167                        0.248              0.066
    Output 1 follows results, output 2 does not. So the final verdict GOOD or BAD comes from output 1, and output 2
    is a warning about risk: what happens if the key player is missing.
 
 D. DOES A TEAM GET A SIMILAR SCORE IN ANOTHER TOURNAMENT? (correlation, 1 = the same order of teams, 0 = no link)
 score                                    output 1  output 1, only under pressure  output 1, if judged where the ball was lost  output 2
-Euro 2020 and Euro 2024 (19 teams)           0.62                           0.57                                         0.44      0.30
-Euro 2020 and World Cup 2022 (12 teams)      0.87                           0.77                                         0.53      0.54
-Euro 2024 and World Cup 2022 (12 teams)      0.55                           0.25                                         0.25     -0.29
-average                                      0.68                           0.53                                         0.40      0.18
+Euro 2020 and Euro 2024 (19 teams)           0.62                           0.57                                         0.42      0.30
+Euro 2020 and World Cup 2022 (12 teams)      0.86                           0.76                                         0.53      0.55
+Euro 2024 and World Cup 2022 (12 teams)      0.60                           0.34                                         0.29     -0.29
+average                                      0.70                           0.56                                         0.41      0.18
    Output 1 repeats, so it says something about the team. It repeats less if failed passes are judged where the ball
    was lost, because that excuses bad passes. Output 2 hardly repeats: it describes one tournament and its line-up.
 
    Should the verdict use all passes, or only those under pressure?
    score_in_one_tournament  correlation_with_score_under_pressure_in_another  luck_moves_it_up_to_pct
-                all passes                                              0.57                     2.36
-only passes under pressure                                              0.53                     4.99
+                all passes                                              0.59                     2.38
+only passes under pressure                                              0.56                     5.03
    All passes foretell how a team passes UNDER PRESSURE in another tournament just as well, and luck moves
    that score much less. So the verdict uses all passes, and the score under pressure stands next to it.

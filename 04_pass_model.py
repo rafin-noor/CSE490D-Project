@@ -73,7 +73,7 @@ def compare_models(data: dict, v: dict, beta: np.ndarray, log) -> None:
     log("\nTEST ON TOURNAMENTS THE MODEL HAS NEVER SEEN (Brier score: lower is better)")
     wide = t.pivot(index="model", columns="tournament", values="brier").reindex(models)
     log.table(wide.reset_index(), 4)
-    log("   The formula comes close to machine learning with the same information, and can be explained.\n"
+    log("   The formula is about as good as machine learning with the same information, and can be explained.\n"
         "   Opponents' positions help: without them even machine learning predicts worse.")
 
     fig, ax = plt.subplots(figsize=(8, 4.3))
@@ -102,7 +102,8 @@ def calibration(data: dict, v: dict, beta: np.ndarray, log) -> None:
         rows.append(t.assign(tournament=label(tag)))
         ax.plot(t.expected_pct, t.completed_pct, marker="o", ms=7, mec="white", color=TAG_COLOR[tag], label=label(tag))
         place, press = zone(d["p"].receiver_x, d["p"].receiver_y), M.pressured(d["p"], v["pressure_distance"]) == 1
-        for name, m in (("all passes", np.ones(len(q), bool)), ("to the box", place == "box"),
+        to_goal = np.hypot(C.PITCH_LENGTH - d["p"].receiver_x, C.PITCH_WIDTH / 2 - d["p"].receiver_y)
+        for name, m in (("all passes", np.ones(len(q), bool)), ("to the box", place == "box"), ("to a player within 11 m of the goal", to_goal < 11),
                         ("high", d["p"].height.eq("High Pass").to_numpy()),
                         ("low", d["p"].height.eq("Low Pass").to_numpy()),
                         ("on the ground", d["p"].height.eq("Ground Pass").to_numpy()),
@@ -242,7 +243,7 @@ def main():
     log(f"\nLOGISTIC REGRESSION FITTED ON {label(C.FIT_TAG).upper()} (negative = completed less often), 95% range in csv")
     log.table(t.pivot(index="part", columns="passes", values="coefficient").loc[M.PARTS, M.HEIGHTS].reset_index(), 2)
     log("   Positions = log-odds of step 1. Space: one more metre between the passer and the nearest opponent multiplies the odds of a\n"
-        "   completed pass by " + ", ".join(f"{np.exp(beta[5 * i + 4]):.2f} ({h.lower()})" for i, h in enumerate(M.HEIGHTS)) + ".")
+        "   completed pass by " + ", ".join(f"{np.exp(b):.2f} ({h.lower()})" for h, b in zip(M.HEIGHTS, beta[len(M.PARTS) - 1::len(M.PARTS)])) + ".")
 
     compare_models(data, v, beta, log)
     calibration(data, v, beta, log)
@@ -251,10 +252,9 @@ def main():
     check_way(data, v, log)
 
     d = data[C.MAIN_TAG]
-    place = zone(d["p"].receiver_x, d["p"].receiver_y)
     correlation_outputs(pd.DataFrame({
-        "high_pass": d["p"].height.eq("High Pass"), "low_pass": d["p"].height.eq("Low Pass"), "to_the_box": place == "box",
-        "to_final_third": place == "final third", "space_for_passer_m": M.space(d["p"]), "p_positions": d["p1"],
+        "high_pass": d["p"].height.eq("High Pass"), "low_pass": d["p"].height.eq("Low Pass"),
+        "closeness_to_goal": M.closeness(d["p"].receiver_x, d["p"].receiver_y), "space_for_passer_m": M.space(d["p"]), "p_positions": d["p1"],
         "expected": expit(d["X"] @ beta), "completed": d["done"]}),
         f"Inputs and output of the pass model, {label(C.MAIN_TAG)}", OUT, "pass_model")
     log.close()

@@ -1,6 +1,6 @@
 """How safe are the verdicts? Every test works out all verdicts of a tournament again with ONE thing changed.
 
-A verdict is safe if the team stays on the same side (good or bad) whatever we change. Phase 10 runs the
+A verdict is safe if the team stays on the same side (good or bad) whatever we change. Phase 11 runs the
 tests and writes what comes out to outputs/FINAL/how_safe_are_the_verdicts (csv, txt and png).
 """
 from __future__ import annotations

@@ -1,0 +1,7 @@
+fitted_on,tested_on,"Model 1, match context","Model 2, standard network","Model 3, proposed",model_3_against_model_2_pct
+Euro 2024,World Cup 2022,1.1262,1.1216,1.1239,0.2031
+Euro 2024,Euro 2020,1.1157,1.1089,1.1116,0.2424
+World Cup 2022,Euro 2024,1.1085,1.1011,1.1031,0.1797
+World Cup 2022,Euro 2020,1.0370,1.0242,1.0269,0.2562
+Euro 2020,Euro 2024,1.1204,1.1143,1.1078,-0.5870
+Euro 2020,World Cup 2022,1.0626,1.0578,1.0482,-0.9023

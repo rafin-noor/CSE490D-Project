@@ -8,8 +8,9 @@ Everything a reader needs is in outputs/FINAL/ :
   OUTPUT_1_passing_under_pressure   table (csv) and figure (png)
   OUTPUT_2_network_resilience       table (csv) and figure (png)
   final_verdict                     both outputs side by side (csv), in words (txt) and as a map (png)
-  how_safe_are_the_verdicts         every verdict tested in 16 ways (csv, txt, png), made by phase 10
-The same files for the second test tournament are in outputs/FINAL/world_cup_2022/.
+  answers_to_the_research_questions the four questions of the proposal (txt, png), made by phase 10
+  how_safe_are_the_verdicts         every verdict tested in 16 ways (csv, txt, png), made by phase 11
+The same files about the verdicts of the second test tournament are in outputs/FINAL/world_cup_2022/.
 """
 from __future__ import annotations
 
@@ -181,7 +182,7 @@ def final(tag: str, folder: Path) -> str:
         *listing(two), "",
         "FINAL VERDICT", "=" * 78,
         text_table(shown[["team", "output_1", "output_2", "final_verdict", "warning"]]), "",
-        "Not every verdict is equally safe: see how_safe_are_the_verdicts.txt (phase 10 makes it)."]
+        "Not every verdict is equally safe: see how_safe_are_the_verdicts.txt (phase 11 makes it)."]
     return "\n".join(lines)
 
 

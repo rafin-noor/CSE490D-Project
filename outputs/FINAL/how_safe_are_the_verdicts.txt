@@ -52,4 +52,4 @@ OUTPUT 2, 5 tests
 
 OPPONENTS
   How much an opponent changes the odds that a pass is completed: hardest Spain -22%, Denmark -10%,
-  Germany -9%; easiest Georgia +18%, Belgium +11%, Ukraine +8%.
+  Portugal -9%; easiest Georgia +19%, Belgium +11%, Ukraine +9%.

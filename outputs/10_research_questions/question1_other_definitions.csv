@@ -1,0 +1,8 @@
+definition,windows,change,low_95,high_95,p_value
+an opponent within 3.0 m (measured),2680,-0.00812,-0.01086,-0.00537,0.00000
+an opponent within 2 m (proposal),2680,-0.00808,-0.01135,-0.00482,0.00000
+StatsBomb's own pressure tag,2680,-0.00739,-0.01135,-0.00343,0.00031
+only windows of the same team in the same match,2680,-0.00897,-0.01179,-0.00615,0.00000
+windows that start 5 minutes later,2241,-0.00884,-0.01161,-0.00607,0.00000
+looser rule for the windows,2920,-0.00971,-0.01252,-0.00691,0.00000
+stricter rule for the windows,2413,-0.00747,-0.01029,-0.00465,0.00000

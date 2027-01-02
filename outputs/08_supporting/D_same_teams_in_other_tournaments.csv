@@ -1,5 +1,5 @@
 score,Euro 2020 and Euro 2024 (19 teams),Euro 2020 and World Cup 2022 (12 teams),Euro 2024 and World Cup 2022 (12 teams),average
-output 1,0.615788,0.874244,0.552814,0.680949
-"output 1, only under pressure",0.570220,0.766848,0.253191,0.530086
-"output 1, if judged where the ball was lost",0.436045,0.525263,0.249000,0.403436
-output 2,0.295830,0.542955,-0.292531,0.182084
+output 1,0.623302,0.863908,0.603159,0.696789
+"output 1, only under pressure",0.572559,0.763784,0.339568,0.558637
+"output 1, if judged where the ball was lost",0.424908,0.529544,0.288437,0.414296
+output 2,0.297460,0.547962,-0.294145,0.183759

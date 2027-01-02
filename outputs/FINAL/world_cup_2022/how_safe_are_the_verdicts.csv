@@ -1,8 +1,10 @@
 output,team,verdict,same_side,AVERAGE_in
-1,England,PROBABLY GOOD,11 of 11,
+1,Brazil,PROBABLY GOOD,8 of 11,"one receiver rule, machine learning, one match less"
+1,England,PROBABLY GOOD,10 of 11,one match less
+1,Germany,PROBABLY GOOD,5 of 11,"other values, no balls out, Euro 2020 model, machine learning, more facts, one match less"
 1,Spain,PROBABLY GOOD,9 of 11,"more facts, one match less"
-1,Japan,PROBABLY BAD,9 of 11,"no photos, one match less"
-1,Morocco,PROBABLY BAD,4 of 11,"one receiver rule, no balls out, Euro 2020 model, machine learning, more facts, opponents, one match less"
+1,Japan,PROBABLY BAD,8 of 11,"one receiver rule, no photos, one match less"
+1,Morocco,PROBABLY BAD,3 of 11,"faster running, one receiver rule, no balls out, Euro 2020 model, machine learning, more facts, opponents, one match less"
 1,Australia,BAD,11 of 11,
 1,Iran,BAD,11 of 11,
 1,Wales,BAD,10 of 11,no photos

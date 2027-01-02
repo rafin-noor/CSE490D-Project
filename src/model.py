@@ -12,11 +12,12 @@ S-curve (Spearman et al., 2017):
 
     p_positions = (sum of chances, passing team) / (sum of chances, both teams)
 
-Step 2, pass type and pressure. High passes, passes to the box and passes with an opponent
-close to the passer fail more often than positions explain. A logistic regression learns by how
-much. Pressure goes in as the distance from the nearest opponent to the passer, in metres. The
-regression is fitted separately for ground, low and high passes, because positions and pressure
-do not matter equally for a ball on the ground and a ball in the air.
+Step 2, pass type and pressure. High passes, passes to a team-mate close to the opponents' goal
+and passes with an opponent close to the passer fail more often than positions explain. A
+logistic regression learns by how much. Pressure goes in as the distance from the nearest
+opponent to the passer, in metres. The regression is fitted separately for ground, low and high
+passes, because positions and pressure do not matter equally for a ball on the ground and a ball
+in the air.
 
 No number in either step is typed in: step 1 is measured on Euro 2020, step 2 is fitted.
 """
@@ -30,7 +31,6 @@ from scipy.optimize import minimize
 from scipy.special import expit, log_expit
 
 import config as C
-from src.utils import zone
 
 
 # ------------------------------------------------------------------ running speed
@@ -134,12 +134,20 @@ def fit_reaction(geo: dict, completed, speed: float, weight=None, start=None, to
 
 # ------------------------------------------------------------------ step 2: pass type and pressure
 HEIGHTS = ["Ground Pass", "Low Pass", "High Pass"]
-PARTS = ["constant", "positions", "to the box", "to the final third", "each metre of space for the passer"]
+PARTS = ["constant", "positions", "closeness to the goal", "each metre of space for the passer"]
 
 
 def logit(p) -> np.ndarray:
     p = np.clip(np.asarray(p, float), 1e-6, 1 - 1e-6)
     return np.log(p / (1 - p))
+
+
+def closeness(x, y) -> np.ndarray:
+    """How close is a place to the opponents' goal? log(35 / metres to the middle of the goal), and 0 from 35 m
+    (the depth of the final third) onwards. Close to the goal every metre counts more: 35 m is 0, 17.5 m is 0.7,
+    8.75 m is 1.4."""
+    metres = np.hypot(C.PITCH_LENGTH - np.asarray(x, float), C.PITCH_WIDTH / 2 - np.asarray(y, float))
+    return np.log(np.maximum(C.PITCH_LENGTH / 3 / np.maximum(metres, 1), 1))
 
 
 def space(passes: pd.DataFrame) -> np.ndarray:
@@ -155,8 +163,7 @@ def pressured(passes: pd.DataFrame, distance: float) -> np.ndarray:
 def inputs(passes: pd.DataFrame, p1: np.ndarray, pressure=None) -> np.ndarray:
     """The columns of step 2: for each pass height the PARTS, zero for passes of another height.
     pressure: normally space(passes), or None to leave it out."""
-    place = zone(passes.receiver_x, passes.receiver_y)
-    parts = [np.ones(len(passes)), logit(p1), place == "box", place == "final third"]
+    parts = [np.ones(len(passes)), logit(p1), closeness(passes.receiver_x, passes.receiver_y)]
     parts = np.column_stack(parts if pressure is None else [*parts, pressure]).astype(float)
     return np.column_stack([parts * passes.height.eq(h).to_numpy(float)[:, None] for h in HEIGHTS])
 

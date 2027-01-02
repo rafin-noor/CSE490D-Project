@@ -1,0 +1,4 @@
+tournament,passes,completed_pct,expected_pct,brier,right_side_of_50_pct,expected_if_completed_pct,expected_if_failed_pct
+Euro 2020,34730,87.1034,87.1034,0.0765,89.5278,91.2031,59.4136
+Euro 2024,36820,87.1619,87.2449,0.0721,89.9728,91.6066,57.6318
+World Cup 2022,43681,86.1679,87.4101,0.0813,88.7022,91.6493,61.0012

@@ -3,7 +3,7 @@ Run the whole project.
 
     python run_all.py              every phase (downloads only files that are missing)
     python run_all.py --from 6     start at phase 6 (the earlier phases must have run once)
-    python run_all.py --only 10    one phase
+    python run_all.py --only 11    one phase
 """
 from __future__ import annotations
 
@@ -24,7 +24,8 @@ PHASES = {
     7: ("07_output2_network_resilience.py", "OUTPUT 2: network resilience"),
     8: ("08_supporting_results.py", "Supporting results"),
     9: ("09_final_verdict.py", "The two outputs and the final verdict"),
-    10: ("10_recheck.py", "Recheck everything"),
+    10: ("10_research_questions.py", "The four research questions"),
+    11: ("11_recheck.py", "Recheck everything"),
 }
 
 

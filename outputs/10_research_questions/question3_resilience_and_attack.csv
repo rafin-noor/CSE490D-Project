@@ -1,0 +1,37 @@
+outcome,tournament,windows,equal,average,change,low_95,high_95,p_value
+"net xT, per 100 possessions",Euro 2024,817,same team and opponent,1.59030,0.05667,-0.06180,0.17513,0.34128
+"net xT, per 100 possessions",Euro 2024,817,same team,1.59030,0.06923,-0.05520,0.19366,0.26910
+"net xT, per 100 possessions",Euro 2024,817,only the situation,1.59030,0.10181,-0.02101,0.22463,0.10216
+"net xT, per 100 possessions",World Cup 2022,1037,same team and opponent,1.37775,0.01727,-0.08846,0.12300,0.74519
+"net xT, per 100 possessions",World Cup 2022,1037,same team,1.37775,0.02259,-0.06481,0.11000,0.60725
+"net xT, per 100 possessions",World Cup 2022,1037,only the situation,1.37775,0.03121,-0.05833,0.12075,0.48869
+"net xT, per 100 possessions",Euro 2020,826,same team and opponent,1.46024,0.11680,-0.00991,0.24351,0.07001
+"net xT, per 100 possessions",Euro 2020,826,same team,1.46024,0.11569,-0.00769,0.23906,0.06548
+"net xT, per 100 possessions",Euro 2020,826,only the situation,1.46024,0.10356,-0.01401,0.22113,0.08297
+"net xT, per 100 possessions",all three,2680,same team and opponent,1.46797,0.05941,-0.00655,0.12537,0.07718
+"net xT, per 100 possessions",all three,2680,same team,1.46797,0.06520,0.00310,0.12731,0.03973
+"net xT, per 100 possessions",all three,2680,only the situation,1.46797,0.07454,0.01313,0.13595,0.01767
+pass efficiency,Euro 2024,817,same team and opponent,0.96647,0.00256,-0.00234,0.00746,0.29867
+pass efficiency,Euro 2024,817,same team,0.96647,0.00281,-0.00205,0.00767,0.25033
+pass efficiency,Euro 2024,817,only the situation,0.96647,0.00296,-0.00166,0.00757,0.20393
+pass efficiency,World Cup 2022,1037,same team and opponent,0.96640,0.00724,0.00098,0.01350,0.02402
+pass efficiency,World Cup 2022,1037,same team,0.96640,0.00796,0.00197,0.01396,0.01005
+pass efficiency,World Cup 2022,1037,only the situation,0.96640,0.00808,0.00224,0.01392,0.00747
+pass efficiency,Euro 2020,826,same team and opponent,0.96501,0.00885,0.00351,0.01419,0.00164
+pass efficiency,Euro 2020,826,same team,0.96501,0.00829,0.00337,0.01322,0.00141
+pass efficiency,Euro 2020,826,only the situation,0.96501,0.00779,0.00288,0.01269,0.00246
+pass efficiency,all three,2680,same team and opponent,0.96599,0.00632,0.00307,0.00957,0.00018
+pass efficiency,all three,2680,same team,0.96599,0.00652,0.00341,0.00963,0.00006
+pass efficiency,all three,2680,only the situation,0.96599,0.00646,0.00343,0.00950,0.00004
+"xT over expected, per 100 possessions",Euro 2024,817,same team and opponent,-0.30291,-0.01596,-0.10836,0.07643,0.73003
+"xT over expected, per 100 possessions",Euro 2024,817,same team,-0.30291,-0.00317,-0.09926,0.09291,0.94736
+"xT over expected, per 100 possessions",Euro 2024,817,only the situation,-0.30291,-0.01397,-0.10451,0.07656,0.75782
+"xT over expected, per 100 possessions",World Cup 2022,1037,same team and opponent,-0.25783,0.00837,-0.07496,0.09171,0.84148
+"xT over expected, per 100 possessions",World Cup 2022,1037,same team,-0.25783,0.02416,-0.05038,0.09870,0.51955
+"xT over expected, per 100 possessions",World Cup 2022,1037,only the situation,-0.25783,0.01708,-0.05267,0.08683,0.62631
+"xT over expected, per 100 possessions",Euro 2020,826,same team and opponent,-0.25587,-0.04069,-0.18225,0.10087,0.56632
+"xT over expected, per 100 possessions",Euro 2020,826,same team,-0.25587,-0.02712,-0.16036,0.10612,0.68443
+"xT over expected, per 100 possessions",Euro 2020,826,only the situation,-0.25587,-0.03329,-0.17398,0.10739,0.63664
+"xT over expected, per 100 possessions",all three,2680,same team and opponent,-0.27097,-0.01388,-0.07357,0.04581,0.64672
+"xT over expected, per 100 possessions",all three,2680,same team,-0.27097,0.00019,-0.05669,0.05707,0.99463
+"xT over expected, per 100 possessions",all three,2680,only the situation,-0.27097,-0.00769,-0.06446,0.04908,0.78936

@@ -46,6 +46,14 @@ TOP_SPEED_PERCENTILE = 95    # "top running speed" = the speed only 1 in 20 long
 MIN_RUN_METRES = 10          # a "long run" with the ball
 PHOTO_GAP = (0.3, 3.0)       # seconds between two photos, used only to test own velocities
 
+# ------------------------------------------------------------------ 10-minute windows (proposal, section 4.1)
+WINDOW_MINUTES = 10
+MORE_THAN_HALF = 0.5         # high pressure = more than half of the passes are under pressure
+ENOUGH = (20, 10, 0.5)       # a window counts with at least 20 completed passes, 10 passes in use, and photos for half
+ENOUGH_LOOSE, ENOUGH_STRICT = (15, 8, 0.4), (25, 12, 0.6)                 # the same rule, tried looser and stricter
+ATTACKS = ["Regular Play", "From Counter", "From Keeper", "From Goal Kick", "From Throw In"]     # open-play possessions
+MIN_PLAYER_MINUTES = 180     # two full matches, for the table of players
+
 # ------------------------------------------------------------------ verdict
 # "Luck" is everything that makes a team's score go up and down from match to match.
 LUCK_CLEAR = 1               # GOOD / BAD if luck alone does this less than 1 time in 100
@@ -54,6 +62,8 @@ LUCK_PROBABLE = 5            # PROBABLY GOOD / PROBABLY BAD if less than 5 times
 # ------------------------------------------------------------------ repeats
 N_RESAMPLES = 40             # times the values are measured again on resampled matches
 N_SHUFFLES = 1000            # shuffled networks per team and match
+N_BOOTSTRAP = 1000           # times the passes of a window are drawn again
+CV_REPEATS, CV_FOLDS = 10, 5 # models 1 to 3: whole matches are held out, 10 times 5 groups
 SEED = 490
 
 # ------------------------------------------------------------------ expected threat grid

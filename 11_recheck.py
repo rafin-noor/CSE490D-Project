@@ -1,12 +1,12 @@
 """
-PHASE 10 - RECHECK EVERYTHING.
+PHASE 11 - RECHECK EVERYTHING.
 
-1. Checks the data, the measured values and the two outputs in other ways than the project itself works
-   them out. Every line says PASS or FAIL.
+1. Checks the data, the measured values, the two outputs and the answers to the research questions in other
+   ways than the project itself works them out. Every line says PASS or FAIL.
 2. Works out every verdict again with one thing changed, 16 times per tournament. A verdict is safe if the
    team stays on the same side (good or bad).
 
-Results: outputs/10_recheck/ and outputs/FINAL/how_safe_are_the_verdicts (csv, txt, png)
+Results: outputs/11_recheck/ and outputs/FINAL/how_safe_are_the_verdicts (csv, txt, png)
 """
 from __future__ import annotations
 
@@ -22,18 +22,21 @@ import statsmodels.formula.api as smf
 from scipy.sparse.csgraph import shortest_path
 from scipy.special import expit
 from scipy.stats import pearsonr
+from scipy.stats import t as student
 
 import config as C
 from src import model as M
 from src import network as N
 from src import stress_test as stress
+from src import windows as W
 from src.utils import Logger, label, load_table, load_values, phase_dir, read_json_gz, text_table, zone
 from src.verdict import false_verdicts, judge
 
-OUT = phase_dir("10_recheck")
+OUT = phase_dir("11_recheck")
 output1 = importlib.import_module("06_output1_passing_under_pressure")
 output2 = importlib.import_module("07_output2_network_resilience")
 support = importlib.import_module("08_supporting_results")
+questions = importlib.import_module("10_research_questions")
 FOLDERS = {C.MAIN_TAG: C.FINAL_DIR, "wc2022": C.FINAL_DIR / "world_cup_2022"}
 results = []
 
@@ -94,7 +97,7 @@ def typed_in_values(files) -> list[str]:
 def check_values(fit: dict, v: dict, log) -> None:
     log("\nMEASURED, NOT TYPED IN")
     found = typed_in_values([p for p in [*C.ROOT.glob("*.py"), *(C.ROOT / "src").glob("*.py")]
-                             if p.name not in ("textbook_values.py", "10_recheck.py")])     # one comparison table, this test
+                             if p.name not in ("textbook_values.py", "11_recheck.py")])     # one comparison table, this test
     check("No speed, reaction time, spread or pressure distance is typed into the code", not found,
           "nothing found in any file" if not found else "; ".join(found), log)
 
@@ -195,10 +198,10 @@ def count_by_hand(tag: str, team: str, v: dict, b: list, most_space: float) -> t
             own, opp = (sum(1 / (1 + math.exp(min(700, -steep * (seconds - far(a, to) / v["speed"] - react)))) for a in side)
                         for side, react in ((mates, v["react_own"]), (rivals, v["react_opp"])))
             share = min(max(own / (own + opp), 1e-6), 1 - 1e-6) if opp else 1 - 1e-6
-            box = to[0] >= 88.5 and abs(to[1] - 34) <= 20.16
-            parts = (1, math.log(share / (1 - share)), box, to[0] >= 70 and not box, min((far(a, start) for a in rivals), default=most_space))
+            goal = max(math.log(35 / max(far(to, (105, 34)), 1)), 0)
+            parts = (1, math.log(share / (1 - share)), goal, min((far(a, start) for a in rivals), default=most_space))
             passes, completed = passes + 1, completed + (result is None)
-            expected += 1 / (1 + math.exp(-sum(x * y for x, y in zip(b[5 * high:5 * high + 5], parts))))
+            expected += 1 / (1 + math.exp(-sum(x * y for x, y in zip(b[4 * high:4 * high + 4], parts))))
     return passes, completed, expected
 
 
@@ -228,6 +231,20 @@ def check_output1(v: dict, log) -> None:
                 luck[name].append(judge(t.completed, t.expected, np.sqrt(jump * t.luck), df).by_luck_pct.to_numpy())
     for name, x in luck.items():
         false_alarms(f"Equal teams rarely get a verdict in output 1, {name}", np.concatenate(x), log)
+
+    p = pd.concat([load_table(f"scored_{tag}") for tag in C.TEST_TAGS])
+    to_goal = np.hypot(C.PITCH_LENGTH - p.receiver_x, C.PITCH_WIDTH / 2 - p.receiver_y)
+    gaps = {}
+    for kind, g in (("height", p.height), ("pressure", p.pressured), ("metres to the receiver", pd.cut(p.to_receiver, [0, 5, 10, 20, 30, 120])),
+                    ("metres from the receiver to the goal", pd.cut(to_goal, [0, 11, 16.5, 25, 35, 120])),
+                    ("direction", pd.cut((p.receiver_x - p.x) / p.to_receiver.clip(lower=0.1), [-1.1, -0.5, 0, 0.5, 1.1])),
+                    ("start", pd.Series(zone(p.x, p.y), p.index)), ("team-mates in view", pd.cut(p.n_mates, [0, 4, 6, 8, 10]))):
+        for k, q in p.groupby(g.astype(str)):
+            gaps[f"{kind} {k}"] = (100 * (q.completed - q.expected).mean(), len(q))
+    worst = max(gaps, key=lambda k: abs(gaps[k][0]))
+    check("The model is fair to every kind of pass", abs(gaps[worst][0]) < 3,
+          f"{len(gaps)} kinds by height, pressure, length, direction, place and players in view. Largest gap between completed and expected: "
+          f"{gaps[worst][0]:+.1f} per 100 passes ({worst}, {gaps[worst][1]:,} passes)", log)
 
     text, ok = [], True
     for tag, t in teams.items():
@@ -273,9 +290,8 @@ def false_alarms(name: str, by_luck_pct: np.ndarray, log) -> None:
 
 
 # ------------------------------------------------------------------ output 2
-def network_by_hand(events: list, team: str, chance: dict) -> tuple[float, int]:
-    """One team in one match straight from the raw file, with another program for the shortest paths: how much of
-    the network is left without the key player (%), and who is he? Uses no project code."""
+def links_by_hand(events: list, team: str, chance: dict) -> list[tuple]:
+    """Completed open-play passes of one team in one match: passer, receiver, weight, period and clock. Plain loops."""
     links = []
     for e in events:
         if e["type"]["name"] != "Pass" or e["team"]["name"] != team or e["period"] > 4:
@@ -284,13 +300,20 @@ def network_by_hand(events: list, team: str, chance: dict) -> tuple[float, int]:
         if "outcome" in q or "recipient" not in q or q["recipient"]["id"] == passer \
                 or q.get("type", {}).get("name") in ("Corner", "Free Kick", "Throw-in", "Kick Off", "Goal Kick"):
             continue
-        links.append((passer, q["recipient"]["id"], chance.get(e["id"])))
-    known = [w for _, _, w in links if w is not None]
+        h, m, sec = e["timestamp"].split(":")
+        links.append((passer, q["recipient"]["id"], chance.get(e["id"]), e["period"], 3600 * int(h) + 60 * int(m) + float(sec)))
+    known = [x[2] for x in links if x[2] is not None]
     usual = sum(known) / len(known)                        # for passes outside the camera view
-    players = sorted({x for passer, receiver, _ in links for x in (passer, receiver)})
+    return [(a, b, usual if w is None else w, period, clock) for a, b, w, period, clock in links]
+
+
+def network_by_hand(links: list) -> tuple[dict, int, int]:
+    """How much of the network is left without each player (%)? Who costs most, and who is the most central one?
+    Another program finds the shortest paths; the most central player lies on most of them."""
+    players = sorted({x for link in links for x in link[:2]})
     strength = np.zeros((len(players), len(players)))
-    for passer, receiver, w in links:
-        strength[players.index(passer), players.index(receiver)] += usual if w is None else w
+    for passer, receiver, w, *_ in links:
+        strength[players.index(passer), players.index(receiver)] += w
 
     def efficiency(who):
         part = strength[np.ix_(who, who)]
@@ -299,8 +322,16 @@ def network_by_hand(events: list, team: str, chance: dict) -> tuple[float, int]:
         return (1 / way).sum()
 
     everybody = list(range(len(players)))
-    left = [efficiency([x for x in everybody if x != gone]) / efficiency(everybody) for gone in everybody]
-    return 100 * min(left), players[left.index(min(left))]
+    left = {players[gone]: 100 * efficiency([x for x in everybody if x != gone]) / efficiency(everybody) for gone in everybody}
+    _, before = shortest_path(np.divide(1, strength, out=np.zeros_like(strength), where=strength > 0), method="D", return_predecessors=True)
+    passes_through = dict.fromkeys(players, 0)
+    for start in everybody:
+        for end in everybody:
+            step = before[start, end]
+            while step >= 0 and step != start:             # walk back from the end to the start
+                passes_through[players[step]] += 1
+                step = before[start, step]
+    return left, min(left, key=left.get), max(passes_through, key=passes_through.get)
 
 
 def check_output2(raw: dict, log) -> None:
@@ -313,8 +344,8 @@ def check_output2(raw: dict, log) -> None:
             names = {p["player_id"]: p["player_nickname"] or p["player_name"]
                      for side in read_json_gz(C.RAW_DIR / tag / "lineups" / f"{match_id}.json.gz") for p in side["lineup"]}
             for r in teams.itertuples():
-                left, key = network_by_hand(events, r.team, chance)
-                gap, other = max(gap, abs(left - r.left_pct)), other + (names[key] != r.key_player)
+                left, key, _ = network_by_hand(links_by_hand(events, r.team, chance))
+                gap, other = max(gap, abs(left[key] - r.left_pct)), other + (names[key] != r.key_player)
     check(f"All {sum(map(len, raw.values()))} passing networks built again by hand from the raw files", gap < 1e-6 and not other,
           f"{other} other key players, the share that is left differs by at most {gap:.6f} points", log)
 
@@ -361,6 +392,110 @@ def check_rule(v: dict, log) -> None:
     check("The final table shows the same scores and verdicts as both outputs", wrong == 0, f"{wrong} differences", log)
 
 
+# ------------------------------------------------------------------ research questions
+def windows_by_hand(tag: str, match_id: int, grid: np.ndarray) -> dict:
+    """The 10-minute windows of one match with plain loops, straight from the raw files. Uses no project code."""
+    raw = C.RAW_DIR / tag
+    events = [e for e in read_json_gz(raw / "events" / f"{match_id}.json.gz") if e["period"] <= 4]
+    photos = {f["event_uuid"] for f in read_json_gz(raw / "three-sixty" / f"{match_id}.json.gz")}
+    seconds = lambda e: sum(float(x) * y for x, y in zip(e["timestamp"].split(":"), (3600, 60, 1)))
+    window = lambda e: min(int(seconds(e) / 600), 4) + 5 * (e["period"] - 1) if e["period"] <= 2 else -1
+    worth = lambda place: grid[min(int(place[1] * 0.85 / 68 * 12), 11), min(int(place[0] * 0.875 / 105 * 16), 15)]
+    teams = sorted({e["team"]["name"] for e in events})
+    out = {(team, w): {"attempts": 0, "completed": 0, "photos": 0, "possessions": 0, "gained": 0.0} for team in teams for w in range(10)}
+    attack, goals = {}, []
+    for e in events:
+        kind, team, number = e["type"]["name"], e["team"]["name"], e["possession"]
+        if number not in attack:                           # the window in which a possession starts
+            open_play = e["play_pattern"]["name"] in ("Regular Play", "From Counter", "From Keeper", "From Goal Kick", "From Throw In")
+            attack[number] = (e["possession_team"]["name"], window(e) if open_play else -1)
+            if attack[number] in out:
+                out[attack[number]]["possessions"] += 1
+        if kind == "Own Goal For" or (kind == "Shot" and e["shot"]["outcome"]["name"] == "Goal"):
+            goals.append((e["period"], seconds(e), team))
+        place = None
+        if kind == "Pass" and e["pass"].get("type", {}).get("name") not in ("Corner", "Free Kick", "Throw-in", "Kick Off", "Goal Kick"):
+            if (team, window(e)) in out:
+                here = out[team, window(e)]
+                here["attempts"] += 1
+                here["completed"] += "outcome" not in e["pass"]
+                here["photos"] += e["id"] in photos
+            place = e["pass"]["end_location"] if "outcome" not in e["pass"] else None
+        elif kind == "Carry":
+            place = e["carry"]["end_location"]
+        if place and attack[number] in out and attack[number][0] == team:
+            out[attack[number]]["gained"] += worth(place) - worth(e["location"])
+    for (team, w), here in out.items():
+        period, start = 1 + w // 5, 600 * (w % 5)
+        end = max(seconds(e) for e in events if e["period"] == period) if w % 5 == 4 else start + 600
+        here["ahead"] = here["behind"] = 0.0
+        moments = sorted({start, end, *(t for p, t, _ in goals if p == period and start < t < end)})
+        for a, b in zip(moments, moments[1:]):
+            score = sum(1 if scorer == team else -1 for p, t, scorer in goals if p < period or (p == period and t <= a))
+            here["ahead"] += (b - a) / (end - start) * (score > 0)
+            here["behind"] += (b - a) / (end - start) * (score < 0)
+    return out
+
+
+def check_questions(log) -> None:
+    log("\nTHE RESEARCH QUESTIONS")
+    folder = C.OUT_DIR / "10_research_questions"
+    grid = pd.read_csv(C.OUT_DIR / "05_scored_passes" / "xt_grid.csv", header=None).to_numpy()
+    tables = {tag: pd.read_csv(folder / f"windows_{tag}.csv") for tag in C.TOURNAMENTS}
+    gap, n, other, looked = 0.0, 0, 0, 0
+    for tag in C.TEST_TAGS:
+        t, chance = tables[tag].set_index(W.KEYS), load_table(f"scored_{tag}").set_index("id").expected.to_dict()
+        numbers = t[["attempts", "all_completed", "photos", "possessions", "net_xt", "ahead", "behind"]].astype(float).fillna(0)
+        for number, match_id in enumerate(load_table(f"matches_{tag}").match_id):
+            for (team, w), x in windows_by_hand(tag, match_id, grid).items():
+                mine = (x["attempts"], x["completed"], x["photos"] / x["attempts"], x["possessions"], x["gained"] / max(x["possessions"], 1), x["ahead"], x["behind"])
+                gap, n = max(gap, *(abs(a - b) for a, b in zip(mine, numbers.loc[(match_id, team, w)]))), n + 1
+            if number % 5 == 0:                            # every fifth match: the most central player
+                events = read_json_gz(C.RAW_DIR / tag / "events" / f"{match_id}.json.gz")
+                for team in {k[1] for k in t.index if k[0] == match_id}:
+                    links = links_by_hand(events, team, chance)
+                    for w in range(10):
+                        q = [x for x in links if x[3] == 1 + w // 5 and min(int(x[4] / 600), 4) == w % 5]
+                        if t.all_completed[match_id, team, w] >= C.ENOUGH[0]:
+                            left, _, central = network_by_hand(q)
+                            looked, other = looked + 1, other + (abs(left[central] - t.retained[match_id, team, w]) > 1e-4)
+    check(f"All {n:,} windows counted again by hand from the raw files", gap < 1e-4,
+          f"passes, completions, photos, possessions, net xT and the score of the match differ by at most {gap:.5f}", log)
+    check("Another program finds the same most central players", other <= 0.01 * looked,
+          f"{looked} networks of 10 minutes, {other} with another share left (only possible if two players are equally central)", log)
+
+    data = W.enough(pd.concat([t.assign(tournament=label(tag)) for tag, t in tables.items()], ignore_index=True))
+    main = data[data.tournament == label(C.MAIN_TAG)].reset_index(drop=True)
+    r = questions.effect(main, "pass_efficiency", "pressure", 0.1)
+    without = np.array([questions.effect(main[main.match_id != m].reset_index(drop=True), "pass_efficiency", "pressure", 0.1)["change"] for m in main.match_id.unique()])
+    se = np.sqrt((len(without) - 1) / len(without) * ((without - r["change"]) ** 2).sum())
+    wide = student.isf(0.025, len(without) - 1) * se
+    check("The 95% range is what comes out if every match is really left out once", abs(wide - (r["high_95"] - r["change"])) < 1e-9,
+          f"pressure and pass efficiency in {label(C.MAIN_TAG)}: {r['change']:+.4f} plus or minus {wide:.4f}. Without one match the answer lies between "
+          f"{without.min():+.4f} and {without.max():+.4f}", log)
+
+    rng, hits, tries = np.random.default_rng(C.SEED), 0, 200
+    for _, d in questions.each(data, together=False):
+        same, pressure = pd.factorize(d.match_id.astype(str) + d.team)[0], d.pressure.to_numpy()
+        place = np.argsort(same, kind="stable")
+        for _ in range(tries):                             # mix the pressure between the windows of a team in a match
+            mixed = np.empty(len(d))
+            mixed[place] = pressure[np.lexsort((rng.random(len(d)), same))]
+            hits += questions.effect(d.assign(pressure=mixed), "pass_efficiency", "pressure", 0.1)["p_value"] < 0.05
+    share = 100 * hits / (3 * tries)
+    check("If pressure is mixed between the windows, its effect disappears", share < 8,
+          f"{3 * tries} times mixed: a clear effect in {share:.1f}% of them (should be about 5)", log)
+
+    one, kinds = pd.read_csv(folder / "question1_pressure.csv"), pd.read_csv(folder / "question1_other_definitions.csv")
+    two, three = pd.read_csv(folder / "question2_network_left.csv"), pd.read_csv(folder / "question3_resilience_and_attack.csv")
+    four = pd.read_csv(folder / "question4_unseen_matches.csv").query("model == 'Model 3, proposed'")
+    threat = three[three.outcome.str.startswith("net xT") & (three.equal == "same team and opponent") & three.tournament.isin([label(C.MAIN_TAG), "all three"])]
+    ok = [(one[one.metric == "pass efficiency"].high_95 < 0).all() and (kinds.high_95 < 0).all(), (two.most_central_costs_more_pct > 95).all(),
+          (threat.p_value > 0.05).all(), (four.mae_against_model_2_pct > -1).all()]
+    check("The four answers hold in every tournament and with every definition", all(ok),
+          f"pressure {'yes' if ok[0] else 'NO'}, key players {'yes' if ok[1] else 'NO'}, attack {'yes' if ok[2] else 'NO'}, models {'yes' if ok[3] else 'NO'}", log)
+
+
 # ------------------------------------------------------------------ how safe are the verdicts?
 def how_safe(fit: dict, v: dict, raw: dict, log) -> None:
     log("\nHOW SAFE ARE THE VERDICTS?  Every verdict again with one thing changed (this takes a few minutes)")
@@ -386,7 +521,7 @@ def how_safe(fit: dict, v: dict, raw: dict, log) -> None:
 
 
 def main():
-    log = Logger(OUT / "recheck_report.txt", "PHASE 10 - RECHECK EVERYTHING")
+    log = Logger(OUT / "recheck_report.txt", "PHASE 11 - RECHECK EVERYTHING")
     v = load_values("measured_values")
     p = load_table(f"passes_{C.FIT_TAG}")
     p = p[p.measure].reset_index(drop=True)
@@ -397,6 +532,7 @@ def main():
     check_output1(v, log)
     check_output2(raw, log)
     check_rule(v, log)
+    check_questions(log)
     how_safe(fit, v, raw, log)
     t = pd.DataFrame(results)
     t.to_csv(OUT / "recheck_results.csv", index=False)

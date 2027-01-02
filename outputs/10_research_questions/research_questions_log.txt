@@ -1,0 +1,242 @@
+==============================================================================
+PHASE 10 - THE FOUR RESEARCH QUESTIONS
+==============================================================================
+Windows of 10 minutes with enough passes and photos: Euro 2024 817 of 1020, World Cup 2022 1037 of 1280, Euro 2020 826 of 1020
+tournament      metric                                 average      sd   lowest  median  highest
+Euro 2024       pass efficiency                          0.966   0.056    0.702   0.973    1.125
+Euro 2024       xT over expected, per 100 possessions   -0.303   1.367  -11.053  -0.158   13.046
+Euro 2024       decision value, per 100 passes          -0.014   0.150   -1.141  -0.015    1.044
+Euro 2024       retained efficiency, %                  59.579   9.525   19.943  61.320   79.106
+Euro 2024       net xT, per 100 possessions              1.590   1.695   -1.219   1.022   14.724
+Euro 2024       passes under pressure, %                41.321  11.828   10.526  40.476   87.500
+World Cup 2022  pass efficiency                          0.966   0.061    0.634   0.969    1.174
+World Cup 2022  xT over expected, per 100 possessions   -0.258   1.231  -13.483  -0.148    7.396
+World Cup 2022  decision value, per 100 passes          -0.031   0.151   -1.211  -0.027    0.510
+World Cup 2022  retained efficiency, %                  59.442   9.378   18.666  60.678   78.765
+World Cup 2022  net xT, per 100 possessions              1.378   1.524   -1.021   0.854   13.090
+World Cup 2022  passes under pressure, %                40.849  11.933   11.111  40.000   82.353
+Euro 2020       pass efficiency                          0.965   0.058    0.624   0.969    1.156
+Euro 2020       xT over expected, per 100 possessions   -0.256   1.274   -6.886  -0.120   10.917
+Euro 2020       decision value, per 100 passes          -0.005   0.168   -1.735  -0.007    0.757
+Euro 2020       retained efficiency, %                  60.350   9.443   22.067  61.791   79.935
+Euro 2020       net xT, per 100 possessions              1.460   1.552   -2.851   0.954   16.697
+Euro 2020       passes under pressure, %                39.982  11.744    0.000  39.394   88.235
+
+0. THE PASS MODEL, fitted on Euro 2020
+tournament      passes  completed_pct  expected_pct  brier  right_side_of_50_pct  expected_if_completed_pct  expected_if_failed_pct
+Euro 2020        34730         87.103        87.103  0.077                89.528                     91.203                  59.414
+Euro 2024        36820         87.162        87.245  0.072                89.973                     91.607                  57.632
+World Cup 2022   43681         86.168        87.410  0.081                88.702                     91.649                  61.001
+
+1. PRESSURE AND EFFICIENCY
+   low, high: windows with at most half, and with more than half of the passes under pressure.
+   change: if 10 more of 100 passes are under pressure, everything else equal.
+metric                                 tournament      average_low  average_high   change   low_95  high_95  p_value
+pass efficiency                        Euro 2024            0.9707        0.9503  -0.0081  -0.0126  -0.0036   0.0007
+pass efficiency                        World Cup 2022       0.9723        0.9409  -0.0100  -0.0148  -0.0052   0.0001
+pass efficiency                        Euro 2020            0.9690        0.9466  -0.0057  -0.0108  -0.0007   0.0265
+pass efficiency                        all three            0.9708        0.9457  -0.0081  -0.0109  -0.0054   0.0000
+xT over expected, per 100 possessions  Euro 2024           -0.3355       -0.1780  -0.0359  -0.1305   0.0586   0.4485
+xT over expected, per 100 possessions  World Cup 2022      -0.2732       -0.1911  -0.0335  -0.1012   0.0342   0.3263
+xT over expected, per 100 possessions  Euro 2020           -0.2729       -0.1770  -0.0340  -0.1262   0.0581   0.4615
+xT over expected, per 100 possessions  all three           -0.2917       -0.1827  -0.0344  -0.0812   0.0124   0.1490
+decision value, per 100 passes         Euro 2024           -0.0015       -0.0642  -0.0235  -0.0379  -0.0092   0.0018
+decision value, per 100 passes         World Cup 2022      -0.0199       -0.0797  -0.0197  -0.0314  -0.0081   0.0012
+decision value, per 100 passes         Euro 2020            0.0115       -0.0797  -0.0204  -0.0382  -0.0026   0.0256
+decision value, per 100 passes         all three           -0.0046       -0.0746  -0.0211  -0.0292  -0.0129   0.0000
+retained efficiency, %                 Euro 2024           60.1516       57.3856   0.8128  -0.0488   1.6743   0.0639
+retained efficiency, %                 World Cup 2022      60.0240       56.9156   0.1417  -0.5783   0.8617   0.6954
+retained efficiency, %                 Euro 2020           60.6557       58.9375   0.4531  -0.3169   1.2231   0.2428
+retained efficiency, %                 all three           60.2598       57.6541   0.4345  -0.0060   0.8749   0.0532
+
+   The change from low to high pressure, everything else equal:
+metric                                 tournament      low_windows  high_windows  high_change  high_low_95  high_high_95  high_p_value
+pass efficiency                        Euro 2024               648           169      -0.0144      -0.0284       -0.0003        0.0448
+pass efficiency                        World Cup 2022          843           194      -0.0229      -0.0368       -0.0091        0.0016
+pass efficiency                        Euro 2020               679           147      -0.0105      -0.0255        0.0046        0.1686
+pass efficiency                        all three              2170           510      -0.0165      -0.0246       -0.0083        0.0001
+xT over expected, per 100 possessions  Euro 2024               648           169       0.0689      -0.1834        0.3211        0.5859
+xT over expected, per 100 possessions  World Cup 2022          843           194       0.0945      -0.0924        0.2813        0.3162
+xT over expected, per 100 possessions  Euro 2020               679           147       0.0431      -0.2701        0.3564        0.7832
+xT over expected, per 100 possessions  all three              2170           510       0.0710      -0.0678        0.2098        0.3138
+decision value, per 100 passes         Euro 2024               648           169      -0.0569      -0.0975       -0.0164        0.0069
+decision value, per 100 passes         World Cup 2022          843           194      -0.0502      -0.0855       -0.0150        0.0059
+decision value, per 100 passes         Euro 2020               679           147      -0.0910      -0.1422       -0.0398        0.0008
+decision value, per 100 passes         all three              2170           510      -0.0645      -0.0883       -0.0408        0.0000
+retained efficiency, %                 Euro 2024               648           169      -0.5083      -2.5233        1.5067        0.6146
+retained efficiency, %                 World Cup 2022          843           194      -0.7122      -2.6888        1.2645        0.4742
+retained efficiency, %                 Euro 2020               679           147       0.3768      -1.3235        2.0771        0.6582
+retained efficiency, %                 all three              2170           510      -0.3225      -1.4103        0.7654        0.5592
+
+   The change of pass efficiency with other definitions (all three tournaments):
+definition                                       windows   change   low_95  high_95  p_value
+an opponent within 3.0 m (measured)                 2680  -0.0081  -0.0109  -0.0054   0.0000
+an opponent within 2 m (proposal)                   2680  -0.0081  -0.0113  -0.0048   0.0000
+StatsBomb's own pressure tag                        2680  -0.0074  -0.0114  -0.0034   0.0003
+only windows of the same team in the same match     2680  -0.0090  -0.0118  -0.0061   0.0000
+windows that start 5 minutes later                  2241  -0.0088  -0.0116  -0.0061   0.0000
+looser rule for the windows                         2920  -0.0097  -0.0125  -0.0069   0.0000
+stricter rule for the windows                       2413  -0.0075  -0.0103  -0.0046   0.0000
+
+   Windows that are clearly good or bad:
+tournament      metric            pressure  windows  good_pct  bad_pct  not clear_pct
+Euro 2024       pass efficiency   low           648       3.7      8.6           87.7
+Euro 2024       pass efficiency   high          169       0.6      9.5           89.9
+Euro 2024       xT over expected  low           648       3.2     12.7           84.1
+Euro 2024       xT over expected  high          169       3.0      5.9           91.1
+Euro 2024       decision value    low           648       1.7      8.8           89.5
+Euro 2024       decision value    high          169       0.6     17.8           81.7
+World Cup 2022  pass efficiency   low           843       4.3      6.0           89.7
+World Cup 2022  pass efficiency   high          194       1.5     13.9           84.5
+World Cup 2022  xT over expected  low           843       4.4     12.0           83.6
+World Cup 2022  xT over expected  high          194       2.6     12.4           85.1
+World Cup 2022  decision value    low           843       0.8     11.7           87.4
+World Cup 2022  decision value    high          194       0.5     21.1           78.4
+
+2. KEY PLAYERS
+   % of the passing network that is left when one or two players are taken out:
+tournament      windows  random  most_central  two_random  two_most_central  most_central_costs_more_pct
+Euro 2024           817    77.7          59.6        58.5              33.4                        100.0
+World Cup 2022     1037    77.6          59.4        58.4              33.2                        100.0
+Euro 2020           826    77.8          60.3        58.6              34.4                        100.0
+all three          2680    77.7          59.8        58.5              33.6                        100.0
+
+   The players whose loss costs the network most, Euro 2024 (at least 180 minutes, average over their windows):
+player                team            position    windows  network_loss_pct  most_central_in
+Granit Xhaka          Switzerland     midfielder       42              36.7               23
+Mykola Matvienko      Ukraine         defender         26              36.6                8
+Milan Škriniar        Slovakia        defender         28              36.4               12
+Kristjan Asllani      Albania         midfielder       20              35.9               11
+Jakub Moder           Poland          midfielder       15              35.5                6
+Andrei Burcă Andonie  Romania         defender         21              35.2                5
+Žan Karničnik         Slovenia        defender         19              34.6                6
+Márton Dárdai         Hungary         defender         13              34.5                2
+Jan Vertonghen        Belgium         defender         25              33.6                7
+Ladislav Krejčí       Czech Republic  defender         15              33.0                2
+
+3. RESILIENCE AND ATTACK
+   change: if 10 points more of the network are left without the most central player, everything else equal.
+outcome                                tournament      windows  average   change   low_95  high_95  p_value
+net xT, per 100 possessions            Euro 2024           817   1.5903   0.0567  -0.0618   0.1751   0.3413
+net xT, per 100 possessions            World Cup 2022     1037   1.3778   0.0173  -0.0885   0.1230   0.7452
+net xT, per 100 possessions            Euro 2020           826   1.4602   0.1168  -0.0099   0.2435   0.0700
+net xT, per 100 possessions            all three          2680   1.4680   0.0594  -0.0065   0.1254   0.0772
+pass efficiency                        Euro 2024           817   0.9665   0.0026  -0.0023   0.0075   0.2987
+pass efficiency                        World Cup 2022     1037   0.9664   0.0072   0.0010   0.0135   0.0240
+pass efficiency                        Euro 2020           826   0.9650   0.0088   0.0035   0.0142   0.0016
+pass efficiency                        all three          2680   0.9660   0.0063   0.0031   0.0096   0.0002
+xT over expected, per 100 possessions  Euro 2024           817  -0.3029  -0.0160  -0.1084   0.0764   0.7300
+xT over expected, per 100 possessions  World Cup 2022     1037  -0.2578   0.0084  -0.0750   0.0917   0.8415
+xT over expected, per 100 possessions  Euro 2020           826  -0.2559  -0.0407  -0.1822   0.1009   0.5663
+xT over expected, per 100 possessions  all three          2680  -0.2710  -0.0139  -0.0736   0.0458   0.6467
+
+   Net xT, if teams and opponents are not taken into account:
+tournament      windows  equal               average  change   low_95  high_95  p_value
+Euro 2024           817  same team            1.5903  0.0692  -0.0552   0.1937   0.2691
+Euro 2024           817  only the situation   1.5903  0.1018  -0.0210   0.2246   0.1022
+World Cup 2022     1037  same team            1.3778  0.0226  -0.0648   0.1100   0.6072
+World Cup 2022     1037  only the situation   1.3778  0.0312  -0.0583   0.1207   0.4887
+Euro 2020           826  same team            1.4602  0.1157  -0.0077   0.2391   0.0655
+Euro 2020           826  only the situation   1.4602  0.1036  -0.0140   0.2211   0.0830
+all three          2680  same team            1.4680  0.0652   0.0031   0.1273   0.0397
+all three          2680  only the situation   1.4680  0.0745   0.0131   0.1359   0.0177
+
+4. MODEL COMPARISON
+   Error of the estimated net xT per 100 possessions in matches the model has not seen (10 x 5 groups of matches):
+tournament      model                                      mae   rmse  mae_against_model_2_pct  rmse_against_model_2_pct  better_than_model_2_pct_of_groups
+Euro 2024       average of the other matches             1.200  1.687                    3.336                     1.577                             22.000
+Euro 2024       Model 1, match context                   1.164  1.658                    0.281                    -0.163                             30.000
+Euro 2024       Model 2, standard network                1.161  1.661                    0.000                     0.000                              0.000
+Euro 2024       Model 3, proposed                        1.167  1.669                    0.475                     0.464                             32.000
+Euro 2024       Model 2 + retained efficiency            1.162  1.663                    0.053                     0.097                             42.000
+Euro 2024       Model 2 + decision value                 1.166  1.667                    0.393                     0.363                             28.000
+Euro 2024       Model 3, passes valued where they ended  1.145  1.647                   -1.435                    -0.827                             80.000
+World Cup 2022  average of the other matches             1.071  1.511                    3.154                     1.186                              2.000
+World Cup 2022  Model 1, match context                   1.041  1.495                    0.254                     0.126                             32.000
+World Cup 2022  Model 2, standard network                1.038  1.493                    0.000                     0.000                              0.000
+World Cup 2022  Model 3, proposed                        1.040  1.494                    0.128                     0.052                             50.000
+World Cup 2022  Model 2 + retained efficiency            1.039  1.494                    0.092                     0.061                             28.000
+World Cup 2022  Model 2 + decision value                 1.039  1.493                    0.042                    -0.006                             60.000
+World Cup 2022  Model 3, passes valued where they ended  1.025  1.459                   -1.304                    -2.308                             72.000
+Euro 2020       average of the other matches             1.102  1.546                    4.176                     2.039                              8.000
+Euro 2020       Model 1, match context                   1.064  1.516                    0.587                     0.063                             20.000
+Euro 2020       Model 2, standard network                1.058  1.515                    0.000                     0.000                              0.000
+Euro 2020       Model 3, proposed                        1.062  1.518                    0.397                     0.230                             32.000
+Euro 2020       Model 2 + retained efficiency            1.060  1.516                    0.173                     0.062                             44.000
+Euro 2020       Model 2 + decision value                 1.060  1.517                    0.202                     0.151                             46.000
+Euro 2020       Model 3, passes valued where they ended  1.053  1.500                   -0.441                    -0.975                             58.000
+
+   The same error if the model is fitted on one tournament and tested on another one:
+fitted_on       tested_on       Model 1, match context  Model 2, standard network  Model 3, proposed  model_3_against_model_2_pct
+Euro 2024       World Cup 2022                   1.126                      1.122              1.124                        0.203
+Euro 2024       Euro 2020                        1.116                      1.109              1.112                        0.242
+World Cup 2022  Euro 2024                        1.108                      1.101              1.103                        0.180
+World Cup 2022  Euro 2020                        1.037                      1.024              1.027                        0.256
+Euro 2020       Euro 2024                        1.120                      1.114              1.108                       -0.587
+Euro 2020       World Cup 2022                   1.063                      1.058              1.048                       -0.902
+
+ANSWERS TO THE FOUR RESEARCH QUESTIONS
+==============================================================================
+The unit is a 10-minute window of one team. 817 of 1,020 windows of Euro 2024 have enough passes and
+photos. World Cup 2022 (1,037 windows) and Euro 2020 (826 windows) show whether the answers also hold elsewhere.
+"Everything else equal" means: the same team, the same opponent, the same time of the match, the same
+score and the same number of passes.
+
+1. PRESSURE. How do the metrics differ between high- and low-pressure windows?
+   Answer: with more pressure pass efficiency falls, and players choose less valuable passes. xT over expected and
+   retained efficiency hardly change.
+
+   Change if 10 more of 100 passes are under pressure, everything else equal:
+     pass efficiency:                         -0.008 (95% range -0.013 to -0.004)  falls
+        all three tournaments:                -0.008 (95% range -0.011 to -0.005)  falls
+     xT over expected, per 100 possessions:   -0.036 (95% range -0.130 to +0.059)  no clear change
+        all three tournaments:                -0.034 (95% range -0.081 to +0.012)  no clear change
+     decision value, per 100 passes:          -0.024 (95% range -0.038 to -0.009)  falls
+        all three tournaments:                -0.021 (95% range -0.029 to -0.013)  falls
+     retained efficiency, %:                  +0.8 (95% range -0.0 to +1.7)  no clear change
+        all three tournaments:                +0.4 (95% range -0.0 to +0.9)  no clear change
+
+   The fall in pass efficiency shows in each tournament and with all 7 definitions that were tried.
+   169 of 817 windows of Euro 2024 have high pressure (more than half of the passes).
+   Clearly good pass efficiency: 4% of the low-pressure and 1% of the high-pressure windows. Clearly bad: 9% and 9%.
+
+2. KEY PLAYERS. How much of the network is left without the most central player, and without a random one?
+   Answer: 59.6% against 77.7%. Without two players it is 33.4% against 58.5%. The most central player costs more
+   in 100% of the windows. Ichinose et al. (2021) found the same direction.
+   Players whose loss costs most:
+     Granit Xhaka (Switzerland)       37% of the network, most central in 23 of 42 windows
+     Mykola Matvienko (Ukraine)       37% of the network, most central in 8 of 26 windows
+     Milan Škriniar (Slovakia)        36% of the network, most central in 12 of 28 windows
+     Kristjan Asllani (Albania)       36% of the network, most central in 11 of 20 windows
+     Jakub Moder (Poland)             36% of the network, most central in 6 of 15 windows
+
+3. RESILIENCE AND ATTACK. Does more retained efficiency go together with more threat and better passing?
+   Answer: not clearly with more threat; if there is a link, it is small. It goes together with slightly better pass
+   efficiency.
+
+   Change if 10 points more of the network are left without the most central player, everything else equal:
+     net xT, per 100 possessions:             +0.057 (95% range -0.062 to +0.175)  no clear change
+        all three tournaments:                +0.059 (95% range -0.007 to +0.125)  no clear change
+     pass efficiency:                         +0.003 (95% range -0.002 to +0.007)  no clear change
+        all three tournaments:                +0.006 (95% range +0.003 to +0.010)  rises
+     xT over expected, per 100 possessions:   -0.016 (95% range -0.108 to +0.076)  no clear change
+        all three tournaments:                -0.014 (95% range -0.074 to +0.046)  no clear change
+   For comparison: a team gains 1.59 xT per 100 possessions on average.
+   Part of the link with pass efficiency is built in, because only completed passes form the network.
+
+4. MODEL COMPARISON. Do decision value and retained efficiency improve the estimate of net xT?
+   Answer: no. In matches it has not seen, Model 3 is as good as Model 2, not better.
+
+   Average error per 100 possessions (Model 3 against Model 2):
+     Euro 2024:                               Model 1 1.164, Model 2 1.161, Model 3 1.167 (+0.5%)
+     World Cup 2022:                          Model 1 1.041, Model 2 1.038, Model 3 1.040 (+0.1%)
+     Euro 2020:                               Model 1 1.064, Model 2 1.058, Model 3 1.062 (+0.4%)
+     fitted on Euro 2024, tested on World Cup 2022: Model 2 1.122, Model 3 1.124 (+0.2%)
+
+   If passes are valued where they ended, Model 3 looks 1.4% better in Euro 2024. That gain is not real:
+   the place where a pass ended already tells whether it worked. So passes are valued at the player they were meant for.
+
+THE PASS MODEL BEHIND THIS
+   Euro 2020: 87.1% of the passes completed, 87.1% expected. Brier score 0.077, right side of 50% for 90% of the passes
+   Euro 2024: 87.2% of the passes completed, 87.2% expected. Brier score 0.072, right side of 50% for 90% of the passes
+   World Cup 2022: 86.2% of the passes completed, 87.4% expected. Brier score 0.081, right side of 50% for 89% of the passes

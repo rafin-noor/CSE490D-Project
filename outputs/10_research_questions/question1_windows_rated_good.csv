@@ -1,0 +1,13 @@
+tournament,metric,pressure,windows,good_pct,bad_pct,not clear_pct
+Euro 2024,pass efficiency,low,648,3.7,8.6,87.7
+Euro 2024,pass efficiency,high,169,0.6,9.5,89.9
+Euro 2024,xT over expected,low,648,3.2,12.7,84.1
+Euro 2024,xT over expected,high,169,3.0,5.9,91.1
+Euro 2024,decision value,low,648,1.7,8.8,89.5
+Euro 2024,decision value,high,169,0.6,17.8,81.7
+World Cup 2022,pass efficiency,low,843,4.3,6.0,89.7
+World Cup 2022,pass efficiency,high,194,1.5,13.9,84.5
+World Cup 2022,xT over expected,low,843,4.4,12.0,83.6
+World Cup 2022,xT over expected,high,194,2.6,12.4,85.1
+World Cup 2022,decision value,low,843,0.8,11.7,87.4
+World Cup 2022,decision value,high,194,0.5,21.1,78.4

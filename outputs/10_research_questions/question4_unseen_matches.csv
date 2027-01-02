@@ -1,0 +1,22 @@
+tournament,model,mae,rmse,mae_against_model_2_pct,rmse_against_model_2_pct,better_than_model_2_pct_of_groups
+Euro 2024,average of the other matches,1.2000,1.6874,3.3361,1.5768,22.0000
+Euro 2024,"Model 1, match context",1.1645,1.6585,0.2808,-0.1631,30.0000
+Euro 2024,"Model 2, standard network",1.1612,1.6612,0.0000,0.0000,0.0000
+Euro 2024,"Model 3, proposed",1.1668,1.6689,0.4753,0.4643,32.0000
+Euro 2024,Model 2 + retained efficiency,1.1619,1.6628,0.0529,0.0966,42.0000
+Euro 2024,Model 2 + decision value,1.1658,1.6672,0.3926,0.3629,28.0000
+Euro 2024,"Model 3, passes valued where they ended",1.1446,1.6475,-1.4350,-0.8267,80.0000
+World Cup 2022,average of the other matches,1.0712,1.5110,3.1542,1.1859,2.0000
+World Cup 2022,"Model 1, match context",1.0411,1.4951,0.2538,0.1260,32.0000
+World Cup 2022,"Model 2, standard network",1.0385,1.4933,0.0000,0.0000,0.0000
+World Cup 2022,"Model 3, proposed",1.0398,1.4940,0.1282,0.0520,50.0000
+World Cup 2022,Model 2 + retained efficiency,1.0394,1.4942,0.0925,0.0606,28.0000
+World Cup 2022,Model 2 + decision value,1.0389,1.4932,0.0422,-0.0056,60.0000
+World Cup 2022,"Model 3, passes valued where they ended",1.0249,1.4588,-1.3037,-2.3080,72.0000
+Euro 2020,average of the other matches,1.1019,1.5458,4.1761,2.0387,8.0000
+Euro 2020,"Model 1, match context",1.0639,1.5158,0.5869,0.0631,20.0000
+Euro 2020,"Model 2, standard network",1.0577,1.5149,0.0000,0.0000,0.0000
+Euro 2020,"Model 3, proposed",1.0619,1.5184,0.3967,0.2304,32.0000
+Euro 2020,Model 2 + retained efficiency,1.0595,1.5158,0.1731,0.0622,44.0000
+Euro 2020,Model 2 + decision value,1.0598,1.5172,0.2020,0.1511,46.0000
+Euro 2020,"Model 3, passes valued where they ended",1.0530,1.5001,-0.4410,-0.9752,58.0000

@@ -1,25 +1,25 @@
 team,matches,key_player,key_in_matches,left_pct,expected_pct,score,by_luck_pct,verdict
-Albania,3,Kristjan Asllani,3,69.005,65.644,1.051,0.629,GOOD
-Switzerland,5,Granit Xhaka,3,67.873,65.569,1.035,1.735,PROBABLY GOOD
-Germany,5,Toni Kroos,3,70.798,69.021,1.026,7.862,AVERAGE
-Georgia,4,Giorgi Kochorashvili,3,73.343,71.798,1.022,18.270,AVERAGE
-Slovakia,4,Milan Škriniar,2,67.775,66.482,1.019,22.899,AVERAGE
-Spain,7,Aymeric Laporte,3,72.330,71.476,1.012,34.044,AVERAGE
-Turkey,5,Hakan Çalhanoğlu,3,72.576,71.858,1.010,49.238,AVERAGE
-Netherlands,6,Virgil van Dijk,3,70.035,69.413,1.009,50.429,AVERAGE
-Hungary,3,András Schäfer,2,75.176,74.714,1.006,73.656,AVERAGE
-Austria,4,Kevin Danso,2,75.142,74.868,1.004,82.005,AVERAGE
-Belgium,4,Jan Vertonghen,1,65.151,64.963,1.003,85.797,AVERAGE
-Italy,4,Nicolò Fagioli,1,70.501,70.629,0.998,90.991,AVERAGE
-Romania,4,Andrei Burcă Andonie,2,71.637,71.936,0.996,79.671,AVERAGE
-Denmark,4,Jannik Vestergaard,2,71.637,71.937,0.996,79.569,AVERAGE
-Czech Republic,3,Tomáš Holeš,1,71.827,72.528,0.990,59.931,AVERAGE
-Poland,3,Jakub Moder,1,70.765,71.481,0.990,58.629,AVERAGE
-Ukraine,3,Mykola Matvienko,3,64.910,65.604,0.989,56.625,AVERAGE
-France,6,Aurélien Tchouaméni,2,67.219,68.340,0.984,22.155,AVERAGE
-Serbia,3,Nikola Milenković,2,68.795,70.232,0.980,26.634,AVERAGE
-Slovenia,4,Žan Karničnik,4,70.516,72.150,0.977,16.038,AVERAGE
-Portugal,5,Pepe,2,67.338,68.899,0.977,12.024,AVERAGE
-Croatia,3,Luka Modrić,1,68.323,70.036,0.976,18.507,AVERAGE
-England,7,Kyle Walker,3,69.349,71.185,0.974,4.061,PROBABLY BAD
-Scotland,3,Kieran Tierney,2,69.593,71.987,0.967,7.194,AVERAGE
+Albania,3,Kristjan Asllani,3,69.033,65.658,1.051,0.612,GOOD
+Switzerland,5,Granit Xhaka,3,67.923,65.595,1.035,1.633,PROBABLY GOOD
+Germany,5,Toni Kroos,3,70.764,69.008,1.025,8.236,AVERAGE
+Georgia,4,Giorgi Kochorashvili,3,73.359,71.817,1.021,18.385,AVERAGE
+Slovakia,4,Milan Škriniar,2,67.799,66.500,1.020,22.735,AVERAGE
+Spain,7,Aymeric Laporte,3,72.337,71.486,1.012,34.237,AVERAGE
+Turkey,5,Hakan Çalhanoğlu,3,72.590,71.871,1.010,49.179,AVERAGE
+Netherlands,6,Virgil van Dijk,3,70.067,69.428,1.009,49.218,AVERAGE
+Hungary,3,András Schäfer,2,75.139,74.712,1.006,75.608,AVERAGE
+Austria,4,Kevin Danso,2,75.164,74.887,1.004,81.786,AVERAGE
+Belgium,4,Jan Vertonghen,1,65.176,64.968,1.003,84.283,AVERAGE
+Italy,4,Nicolò Fagioli,1,70.510,70.650,0.998,90.170,AVERAGE
+Romania,4,Andrei Burcă Andonie,2,71.699,71.940,0.997,83.533,AVERAGE
+Denmark,4,Jannik Vestergaard,2,71.634,71.940,0.996,79.139,AVERAGE
+Poland,3,Jakub Moder,1,70.777,71.507,0.990,57.943,AVERAGE
+Czech Republic,3,Tomáš Holeš,1,71.716,72.488,0.989,56.242,AVERAGE
+Ukraine,3,Mykola Matvienko,3,64.908,65.613,0.989,55.994,AVERAGE
+France,6,Aurélien Tchouaméni,2,67.207,68.348,0.983,21.409,AVERAGE
+Serbia,3,Nikola Milenković,2,68.814,70.240,0.980,27.045,AVERAGE
+Portugal,5,Pepe,2,67.366,68.915,0.978,12.328,AVERAGE
+Slovenia,4,Žan Karničnik,4,70.508,72.141,0.977,16.106,AVERAGE
+Croatia,3,Luka Modrić,1,68.322,70.048,0.975,18.202,AVERAGE
+England,7,Kyle Walker,3,69.366,71.195,0.974,4.150,PROBABLY BAD
+Scotland,3,Kieran Tierney,2,69.633,72.004,0.967,7.491,AVERAGE

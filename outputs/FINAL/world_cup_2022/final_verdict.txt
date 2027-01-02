@@ -16,21 +16,21 @@ OUTPUT 1. PASSING UNDER PRESSURE = completed passes / expected completions
 
   All passes, each judged at its own level of pressure (this is the verdict, because luck moves it less):
     GOOD:           none
-    PROBABLY GOOD:  England (1.020), Spain (1.015)
-    AVERAGE:        25 teams
-    PROBABLY BAD:   Japan (0.974), Morocco (0.981)
-    BAD:            Iran (0.939), Australia (0.956), Wales (0.956)
+    PROBABLY GOOD:  Germany (1.021), England (1.019), Brazil (1.017), Spain (1.015)
+    AVERAGE:        23 teams
+    PROBABLY BAD:   Japan (0.975), Morocco (0.981)
+    BAD:            Iran (0.941), Australia (0.954), Wales (0.956)
 
   Only the passes made under pressure (an opponent within 3.0 m, 40% of all passes):
     GOOD:           none
     PROBABLY GOOD:  England (1.041), France (1.038)
     AVERAGE:        28 teams
-    PROBABLY BAD:   Australia (0.919), Wales (0.937)
-    BAD:            none
+    PROBABLY BAD:   Wales (0.935)
+    BAD:            Australia (0.914)
 
 OUTPUT 2. NETWORK RESILIENCE = network left without the key player / network expected to be left
   Expected: what the other teams would keep with the same number of passes per player.
-    GOOD:           Croatia (1.044)
+    GOOD:           Croatia (1.045)
     PROBABLY GOOD:  none
     AVERAGE:        30 teams
     PROBABLY BAD:   none
@@ -39,37 +39,37 @@ OUTPUT 2. NETWORK RESILIENCE = network left without the key player / network exp
 FINAL VERDICT
 ==============================================================================
 team           output_1  output_2  final_verdict  warning
-England           1.020     0.971  PROBABLY GOOD
+Germany           1.021     0.992  PROBABLY GOOD
+England           1.019     0.971  PROBABLY GOOD
+Brazil            1.017     1.002  PROBABLY GOOD
 Spain             1.015     0.945  PROBABLY GOOD  depends on its key player (most often Rodri, 2 of 4 matches)
-Senegal           1.021     0.974  AVERAGE
-Germany           1.020     0.993  AVERAGE
-Canada            1.016     1.012  AVERAGE
-Brazil            1.015     1.002  AVERAGE
-France            1.013     1.003  AVERAGE
-Argentina         1.011     1.018  AVERAGE
-Denmark           1.011     0.968  AVERAGE
-Croatia           1.011     1.044  AVERAGE        can play without its key player
-South Korea       1.011     1.039  AVERAGE
-Portugal          1.011     1.009  AVERAGE
-United States     1.001     0.989  AVERAGE
-Poland            1.000     0.986  AVERAGE
+Senegal           1.018     0.974  AVERAGE
+Canada            1.017     1.012  AVERAGE
+France            1.012     1.003  AVERAGE
+Argentina         1.012     1.018  AVERAGE
+Croatia           1.012     1.045  AVERAGE        can play without its key player
+Denmark           1.011     0.969  AVERAGE
+South Korea       1.010     1.039  AVERAGE
+Portugal          1.010     1.009  AVERAGE
+United States     1.001     0.990  AVERAGE
+Poland            0.998     0.987  AVERAGE
 Ecuador           0.998     0.970  AVERAGE
-Cameroon          0.996     1.008  AVERAGE
 Belgium           0.996     0.965  AVERAGE
+Cameroon          0.996     1.007  AVERAGE
 Switzerland       0.995     1.010  AVERAGE
-Netherlands       0.993     0.981  AVERAGE
-Saudi Arabia      0.986     1.034  AVERAGE
-Ghana             0.986     1.013  AVERAGE
+Netherlands       0.992     0.982  AVERAGE
+Ghana             0.986     1.014  AVERAGE
 Mexico            0.985     0.993  AVERAGE
-Qatar             0.985     1.002  AVERAGE
-Serbia            0.982     1.017  AVERAGE
-Costa Rica        0.976     1.040  AVERAGE
+Qatar             0.985     1.001  AVERAGE
+Saudi Arabia      0.985     1.035  AVERAGE
+Serbia            0.983     1.017  AVERAGE
+Costa Rica        0.976     1.039  AVERAGE
 Uruguay           0.976     1.030  AVERAGE
-Tunisia           0.969     0.984  AVERAGE
+Tunisia           0.969     0.985  AVERAGE
 Morocco           0.981     0.983  PROBABLY BAD
-Japan             0.974     1.029  PROBABLY BAD
+Japan             0.975     1.030  PROBABLY BAD
 Wales             0.956     0.966  BAD
-Australia         0.956     0.993  BAD
-Iran              0.939     1.012  BAD
+Australia         0.954     0.992  BAD
+Iran              0.941     1.012  BAD
 
-Not every verdict is equally safe: see how_safe_are_the_verdicts.txt (phase 10 makes it).
+Not every verdict is equally safe: see how_safe_are_the_verdicts.txt (phase 11 makes it).

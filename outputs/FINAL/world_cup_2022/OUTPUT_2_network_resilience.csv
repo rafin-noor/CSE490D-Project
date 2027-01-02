@@ -1,33 +1,33 @@
 team,matches,key_player,key_in_matches,left_pct,expected_pct,score,by_luck_pct,verdict
-Croatia,7,Joško Gvardiol,1,70.041,67.068,1.044,0.489,GOOD
-Costa Rica,3,Joel Campbell,1,69.249,66.613,1.040,9.056,AVERAGE
-South Korea,4,Hwang In-Beom,2,72.329,69.645,1.039,5.690,AVERAGE
-Saudi Arabia,3,Mohammed Kanoo,2,74.138,71.694,1.034,14.078,AVERAGE
-Uruguay,3,Federico Valverde,1,70.723,68.668,1.030,19.605,AVERAGE
-Japan,4,Maya Yoshida,2,69.827,67.853,1.029,15.094,AVERAGE
-Argentina,7,Nicolás Otamendi,5,70.358,69.111,1.018,24.520,AVERAGE
-Serbia,3,Strahinja Pavlović,1,71.472,70.268,1.017,45.783,AVERAGE
-Ghana,3,Thomas Partey,2,68.954,68.057,1.013,56.723,AVERAGE
-Canada,3,Kamal Miller,2,69.955,69.108,1.012,59.474,AVERAGE
-Iran,3,Ramin Rezaeian,1,73.775,72.906,1.012,60.509,AVERAGE
-Switzerland,4,Silvan Widmer,1,71.451,70.764,1.010,62.890,AVERAGE
-Portugal,5,Pepe,1,74.314,73.625,1.009,60.509,AVERAGE
-Cameroon,3,André Zambo Anguissa,2,68.351,67.798,1.008,72.381,AVERAGE
-France,7,Aurélien Tchouaméni,3,70.148,69.935,1.003,84.401,AVERAGE
-Brazil,5,Marquinhos,1,70.622,70.477,1.002,90.951,AVERAGE
-Qatar,3,Boualem Khoukhi,2,66.376,66.273,1.002,94.616,AVERAGE
-Germany,3,Joshua Kimmich,1,68.888,69.374,0.993,76.089,AVERAGE
-Australia,4,Kye Rowles,2,71.392,71.900,0.993,72.482,AVERAGE
-Mexico,3,César Montes,2,65.694,66.172,0.993,75.355,AVERAGE
-United States,4,Walker Zimmerman,2,69.110,69.856,0.989,59.442,AVERAGE
-Poland,4,Jakub Piotr Kiwior,4,69.757,70.715,0.986,50.044,AVERAGE
-Tunisia,3,Yassine Meriah,3,68.142,69.224,0.984,49.773,AVERAGE
-Morocco,7,Achraf Hakimi,3,69.866,71.092,0.983,26.550,AVERAGE
-Netherlands,5,Jurriën Timber,3,70.217,71.542,0.981,30.604,AVERAGE
-Senegal,4,Youssouf Sabaly,3,67.973,69.780,0.974,19.834,AVERAGE
-England,5,John Stones,2,65.416,67.369,0.971,11.006,AVERAGE
-Ecuador,3,Piero Hincapié,1,61.411,63.300,0.970,19.740,AVERAGE
-Denmark,3,Andreas Christensen,2,66.360,68.549,0.968,16.694,AVERAGE
-Wales,3,Joe Rodon,1,65.666,68.011,0.966,13.561,AVERAGE
-Belgium,3,Leander Dendoncker,1,65.787,68.182,0.965,12.852,AVERAGE
-Spain,4,Rodri,2,61.729,65.323,0.945,0.692,BAD
+Croatia,7,Joško Gvardiol,1,70.065,67.062,1.045,0.453,GOOD
+Costa Rica,3,Joel Campbell,1,69.198,66.587,1.039,9.392,AVERAGE
+South Korea,4,Hwang In-Beom,2,72.359,69.667,1.039,5.651,AVERAGE
+Saudi Arabia,3,Mohammed Kanoo,2,74.184,71.702,1.035,13.520,AVERAGE
+Uruguay,3,Federico Valverde,1,70.730,68.679,1.030,19.759,AVERAGE
+Japan,4,Maya Yoshida,2,69.866,67.852,1.030,14.326,AVERAGE
+Argentina,7,Nicolás Otamendi,5,70.369,69.123,1.018,24.620,AVERAGE
+Serbia,3,Strahinja Pavlović,1,71.478,70.272,1.017,45.765,AVERAGE
+Ghana,3,Thomas Partey,2,69.016,68.046,1.014,53.654,AVERAGE
+Iran,3,Ramin Rezaeian,1,73.740,72.894,1.012,61.535,AVERAGE
+Canada,3,Kamal Miller,2,69.897,69.097,1.012,61.556,AVERAGE
+Switzerland,4,Silvan Widmer,1,71.518,70.796,1.010,61.215,AVERAGE
+Portugal,5,Pepe,1,74.319,73.650,1.009,61.620,AVERAGE
+Cameroon,3,André Zambo Anguissa,2,68.324,67.823,1.007,74.917,AVERAGE
+France,7,Aurélien Tchouaméni,3,70.173,69.958,1.003,84.258,AVERAGE
+Brazil,5,Marquinhos,1,70.649,70.496,1.002,90.443,AVERAGE
+Qatar,3,Boualem Khoukhi,2,66.355,66.274,1.001,95.792,AVERAGE
+Mexico,3,César Montes,2,65.710,66.201,0.993,74.733,AVERAGE
+Australia,4,Kye Rowles,2,71.361,71.909,0.992,70.446,AVERAGE
+Germany,3,Joshua Kimmich,1,68.859,69.422,0.992,72.511,AVERAGE
+United States,4,Walker Zimmerman,2,69.152,69.882,0.990,60.297,AVERAGE
+Poland,4,Jakub Piotr Kiwior,4,69.801,70.748,0.987,50.594,AVERAGE
+Tunisia,3,Yassine Meriah,3,68.201,69.232,0.985,51.853,AVERAGE
+Morocco,7,Achraf Hakimi,3,69.868,71.102,0.983,26.299,AVERAGE
+Netherlands,5,Jurriën Timber,3,70.259,71.573,0.982,31.090,AVERAGE
+Senegal,4,Youssouf Sabaly,3,67.946,69.771,0.974,19.461,AVERAGE
+England,5,John Stones,2,65.437,67.411,0.971,10.712,AVERAGE
+Ecuador,3,Piero Hincapié,1,61.408,63.335,0.970,18.949,AVERAGE
+Denmark,3,Andreas Christensen,2,66.428,68.581,0.969,17.447,AVERAGE
+Wales,3,Joe Rodon,1,65.748,68.056,0.966,14.257,AVERAGE
+Belgium,3,Leander Dendoncker,1,65.789,68.200,0.965,12.644,AVERAGE
+Spain,4,Rodri,2,61.768,65.354,0.945,0.714,BAD

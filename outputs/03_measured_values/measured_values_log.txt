@@ -32,7 +32,7 @@ C. REACTION TIMES, from distance, ball travel time and who got the ball
 
 D. PRESSURE DISTANCE: 3.0 m. This line separates "under pressure" from "free" best.
    But pressure is not only yes or no: the exact distance explains completion even better (gain in log-likelihood
-   362 against 270). So the model uses metres, and the line is used to name a pass "under pressure".
+   353 against 262). So the model uses metres, and the line is used to name a pass "under pressure".
 
 ALL MEASURED VALUES (low and high: 95% range)
                            value  measured  low_95  high_95 unit  same_in_Euro 2024  same_in_World Cup 2022
@@ -41,4 +41,4 @@ ALL MEASURED VALUES (low and high: 95% range)
    reaction time, defending team      1.48    1.39     1.58    s               1.30                    1.36
          spread of arrival times      0.46    0.44     0.48    s               0.39                    0.43
 ball time for 20 m on the ground      1.49    1.46     1.51    s               1.49                    1.48
-               pressure distance      3.00    1.92     4.08    m               2.50                    3.30
+               pressure distance      3.00    1.80     4.20    m               2.50                    3.30
